@@ -9,10 +9,6 @@ Modern, no-nonsense photography portfolio built with Next.js 15. Content lives i
 
 ![UI Screenshot](public/ui_screenshot.png)
 
-### Repository links
-
-- Frontend (this repo): [hey-nicolasklein/photography-portfolio](https://github.com/hey-nicolasklein/photography-portfolio)
-
 ## Stack
 
 - **Framework**: Next.js 15 (App Router)
