@@ -1,34 +1,33 @@
-### 📸 Photography Portfolio (Next.js + Strapi)
+### 📸 Photography Portfolio (Next.js)
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fhey-nicolasklein%2Fphotography&root-directory=photography-portfolio&project-name=photography-portfolio&repository-name=photography-portfolio&env=NEXT_PUBLIC_STRAPI_URL,STRAPI_API_TOKEN,VERCEL_ANALYTICS_ID&envDescription=Set%20your%20Strapi%20URL%20and%20API%20token%20(see%20example.env).&envLink=https%3A%2F%2Fgithub.com%2Fhey-nicolasklein%2Fphotography%2Fblob%2Fmain%2Fphotography-portfolio%2Fexample.env)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fhey-nicolasklein%2Fphotography&root-directory=photography-portfolio&project-name=photography-portfolio&repository-name=photography-portfolio&env=OPENAI_API_KEY&envDescription=OpenAI%20API%20key%20for%20the%20semantic%20image%20search%20(see%20example.env).&envLink=https%3A%2F%2Fgithub.com%2Fhey-nicolasklein%2Fphotography%2Fblob%2Fmain%2Fphotography-portfolio%2Fexample.env)
 
-[![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=nextdotjs)](https://nextjs.org/docs) [![Strapi](https://img.shields.io/badge/Strapi-5-2E7EEA?logo=strapi&logoColor=white)](https://docs.strapi.io/) [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-38B2AC?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/docs) [![Vercel](https://img.shields.io/badge/Hosted_on-Vercel-000?logo=vercel&logoColor=white)](https://vercel.com/)
+[![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=nextdotjs)](https://nextjs.org/docs) [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-38B2AC?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/docs) [![Vercel](https://img.shields.io/badge/Hosted_on-Vercel-000?logo=vercel&logoColor=white)](https://vercel.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](#license)
 
-Modern, no-nonsense photography portfolio built with Next.js 15 and a Strapi CMS backend. The UI is animated, mobile-first, and fast by default. You can visit my portfolio at [nicolasklein.photography](https://nicolasklein.photography) ✨
+Modern, no-nonsense photography portfolio built with Next.js 15. Content lives in the repo as static JSON and locally-hosted images — no CMS, no backend, no database to run. The UI is animated, mobile-first, and fast by default. You can visit my portfolio at [nicolasklein.photography](https://nicolasklein.photography) ✨
 
 ![UI Screenshot](public/ui_screenshot.png)
-
-[![Deploy backend to Strapi Cloud](https://img.shields.io/badge/Deploy_backend_to-Strapi_Cloud-2E7EEA?logo=strapi&logoColor=white)](https://cloud.strapi.io/)
 
 ### Repository links
 
 - Frontend (this repo): [hey-nicolasklein/photography-portfolio](https://github.com/hey-nicolasklein/photography-portfolio)
-- Backend (Strapi): [hey-nicolasklein/photography-strapi](https://github.com/hey-nicolasklein/photography-strapi)
 
 ## Stack
 
 - **Framework**: Next.js 15 (App Router)
 - **Styling**: Tailwind CSS
 - **Animations**: Framer Motion
-- **CMS**: Strapi v5
-- **Hosting**: Vercel (frontend), any Node host or Strapi Cloud (backend)
+- **Content**: Git-based JSON in `content/` + images in `public/images/**` (no CMS)
+- **AI search**: OpenAI (via the Vercel AI SDK) for semantic image search
+- **Hosting**: Vercel
 
 ## Features
 
 - **Large mosaic layout**: Masonry-style grid with large, edge-to-edge imagery for visual impact.
 - **Full-screen previews**: Immersive lightbox with swipe/keyboard support.
 - **Projects view**: Group images by project or client with dedicated pages.
+- **Semantic image search**: Natural-language search over the gallery powered by AI-generated descriptions.
 - **Subtle motion**: Tasteful micro-interactions powered by Framer Motion in nav, buttons, and galleries.
 - **“Störer” content cards in-grid**: Inline content modules for bio, project intros, and calls-to-action placed directly in the image flow.
 - **Sharing dialog with live QR**: One-tap share dialog that renders a QR code dynamically for quick phone handoff.
@@ -37,7 +36,6 @@ Modern, no-nonsense photography portfolio built with Next.js 15 and a Strapi CMS
 
 - Node.js 20 or 22
 - pnpm (recommended): `npm i -g pnpm`
-- Strapi backend in `../photography-strapi` (see backend README: [photography-strapi](https://github.com/hey-nicolasklein/photography-strapi))
 
 ## Quick start (local)
 
@@ -58,25 +56,13 @@ cp example.env .env.local
 `.env.local` keys:
 
 ```bash
-NEXT_PUBLIC_STRAPI_URL=http://localhost:1337
-STRAPI_API_TOKEN=your_strapi_api_token
+# Required for the semantic image search / chat
+OPENAI_API_KEY=your_openai_api_key
 # Optional (Vercel Analytics)
 # VERCEL_ANALYTICS_ID=...
 ```
 
-3) Start the Strapi backend (in a separate terminal)
-
-```bash
-cd ../photography-strapi
-pnpm install
-pnpm develop
-```
-
-- Create the initial admin user at `http://localhost:1337/admin`.
-- Create an API Token: Settings → API Tokens → New Token → copy the value into `STRAPI_API_TOKEN`.
-- Public permissions: Settings → Roles → Public → enable "find"/"findOne" for `bio`, `gallery-item`, `portfolio-item`, and `story`.
-
-4) Run the frontend
+3) Run the frontend
 
 ```bash
 pnpm dev
@@ -84,69 +70,67 @@ pnpm dev
 
 Visit `http://localhost:3000`.
 
-## What the frontend expects from Strapi
+## Content model
 
-- **bio**: `tags` (string), `title` (string), `description` (text), `profileImage` (single media)
-- **gallery-item**: `tag` (string), `image` (media, multiple allowed)
-- **portfolio-item**: `Title` (string), `Description` (string), `FullImage` (single media)
-- **story**: `title` (string), `description` (text), `images` (media, multiple), uses `createdAt`
+All content is stored in the repo — there is nothing to fetch at runtime.
 
-Types are defined in `types/strapi.ts`. Fetching logic lives in `lib/strapi.ts`.
+- `content/gallery.json` — gallery grid images: `{ id, src, alt, caption, category, embeddingDescription }`
+- `content/portfolio.json` — project images: `{ id, title, category, image, alt }`
+- `content/bio.json` — the bio block: `{ id, tags, title, description, profileImage, profileImageAlt }`
+- `content/stories.json` — projects/stories with their image sets, newest first
+- `public/images/**` — the images themselves (downsized WebP), referenced by the JSON above
 
-### API endpoints used
+The data layer lives in `lib/strapi.ts` (name kept for continuity) and simply reads these JSON files, so the rest of the app is untouched.
 
-The frontend consumes these Strapi endpoints (JSON API):
+### Adding or editing content
 
-- `GET /api/bio?populate=*`
-- `GET /api/gallery-items?populate=*`
-- `GET /api/portfolio-items?populate=*`
-- `GET /api/stories?populate=*`
+1. Add your image(s) to the relevant folder under `public/images/` (gallery, portfolio, stories, or bio). Keep them reasonably sized (~2000px long edge) — `next/image` generates the responsive variants.
+2. Add or edit the matching entry in the corresponding `content/*.json` file.
+3. (Optional, for gallery items) generate the semantic-search description:
 
-See backend details and examples in: [photography-strapi](https://github.com/hey-nicolasklein/photography-strapi).
+```bash
+pnpm add-tags            # metadata-based descriptions
+pnpm add-tags:vision     # look at the image (slower, more accurate)
+pnpm add-tags:dry-run    # preview without writing
+```
+
+Commit the JSON and images together — that's the whole "publish" step.
 
 ## Scripts
 
 ```bash
-pnpm dev       # Run Next.js in development
-pnpm build     # Build for production
-pnpm start     # Start production server (after build)
-pnpm lint      # Lint
+pnpm dev        # Run Next.js in development
+pnpm build      # Build for production
+pnpm start      # Start production server (after build)
+pnpm lint       # Lint
+pnpm add-tags   # Generate embeddingDescription for gallery items (see above)
 ```
 
 ## Deployment
 
-- **Frontend (Vercel)**
-  - Set env vars: `NEXT_PUBLIC_STRAPI_URL`, `STRAPI_API_TOKEN`, optional `VERCEL_ANALYTICS_ID`.
-  - If your Strapi assets are served from a different domain, update `images.remotePatterns` in `next.config.mjs` to include that host.
+Deploy the frontend to Vercel (or any Node host). There is no backend to run.
 
-- **Backend (Strapi)**
-  - Deploy to Strapi Cloud or any Node host. Ensure CORS allows your frontend origin and create a production API token with the required access. See: [photography-strapi](https://github.com/hey-nicolasklein/photography-strapi)
-  - One-click guidance: [Strapi Cloud](https://cloud.strapi.io/) • Guide: [Deployment docs](https://docs.strapi.io/cloud/getting-started/deployment/)
-
-After backend is live, set in this frontend:
-
-```env
-NEXT_PUBLIC_STRAPI_URL=https://YOUR-STRAPI-CLOUD-URL
-STRAPI_API_TOKEN=your_production_token
-```
+- Set env var `OPENAI_API_KEY` (used by the semantic search / chat routes).
+- Optionally set `VERCEL_ANALYTICS_ID`.
+- Content and images are part of the repo, so a normal deploy publishes them.
 
 ### Environment variables
 
 | Name | Required | Example |
 | --- | --- | --- |
-| `NEXT_PUBLIC_STRAPI_URL` | Yes | `https://your-strapi.example.com` |
-| `STRAPI_API_TOKEN` | Yes | `strapi_api_token_here` |
+| `OPENAI_API_KEY` | Yes (for search/chat) | `sk-...` |
 | `VERCEL_ANALYTICS_ID` | Optional | `...` |
 
 ## Troubleshooting
 
-- **401/403 from Strapi**: Check `STRAPI_API_TOKEN` and public role permissions.
-- **Images don’t load**: Make sure asset URLs are absolute (handled in `lib/strapi.ts`) and that the image host is allowed in `next.config.mjs` `images.remotePatterns`.
-- **Type mismatches**: Align your Strapi content fields with `types/strapi.ts` or adjust types and mappers accordingly.
+- **Search/chat returns nothing or errors**: Check that `OPENAI_API_KEY` is set and valid.
+- **Images don’t load**: Confirm the path in `content/*.json` matches a file under `public/images/**` (paths are root-relative, e.g. `/images/gallery/foo.webp`).
+- **A photo appears twice**: The grid de-duplicates against stories by camera-frame id (`imageFrameId` in `lib/strapi.ts`); make sure re-uploaded shots keep their original `DSCF_####` / `IMG_####` prefix so they can be matched.
 
 ## Notes
 
 - The UI was initially scaffolded with v0; only the stories horizontal gallery remains from the original scaffold.
+- `scripts/export-strapi.ts` is the one-time migration that pulled content out of the old Strapi CMS into `content/` and `public/images/`. It's kept for reference and is not needed for normal development.
 
 ## License
 
