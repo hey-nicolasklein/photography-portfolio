@@ -10,7 +10,8 @@
         "lint": "next lint",
         "add-tags": "tsx scripts/add-semantic-tags.ts",
         "add-tags:vision": "tsx scripts/add-semantic-tags.ts --vision",
-        "add-tags:dry-run": "tsx scripts/add-semantic-tags.ts --dry-run"
+        "add-tags:dry-run": "tsx scripts/add-semantic-tags.ts --dry-run",
+        "typecheck": "tsc --noEmit"
     },
     "dependencies": {
         "@ai-sdk/openai": "^2.0.56",

@@ -18,6 +18,9 @@ if (!strapiUrl || !token) {
   process.exit(1);
 }
 
+// Narrowed copy: function declarations below don't see the check above.
+const strapiBaseUrl: string = strapiUrl.replace(/\/$/, '');
+
 const contentDir = resolve(process.cwd(), 'content');
 const imageRoot = resolve(process.cwd(), 'public', 'images');
 
@@ -82,7 +85,7 @@ function absoluteImageUrl(imageUrl: string): string {
     return imageUrl;
   }
 
-  return `${strapiUrl.replace(/\/$/, '')}/${imageUrl.replace(/^\//, '')}`;
+  return `${strapiBaseUrl}/${imageUrl.replace(/^\//, '')}`;
 }
 
 function errorMessage(error: unknown): string {
@@ -167,7 +170,7 @@ async function localizeImage(remoteUrl: string, category: string): Promise<Local
 }
 
 async function fetchStrapi<T>(endpoint: string): Promise<T | null> {
-  const response = await fetch(`${strapiUrl.replace(/\/$/, '')}${endpoint}`, {
+  const response = await fetch(`${strapiBaseUrl}${endpoint}`, {
     headers: { Authorization: `Bearer ${token}` },
   });
 
