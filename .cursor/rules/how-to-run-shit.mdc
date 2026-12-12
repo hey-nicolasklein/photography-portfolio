@@ -6,4 +6,4 @@ alwaysApply: true
 When running, installing or updating packages - use pnpm.
 /components go into components folder
 /types is for types
-This project is Next 15. Content lives in content/*.json, there is no CMS backend.
+This project is Next 16. Content lives in content/*.json, there is no CMS backend.

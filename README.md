@@ -2,16 +2,16 @@
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fhey-nicolasklein%2Fphotography&root-directory=photography-portfolio&project-name=photography-portfolio&repository-name=photography-portfolio&env=OPENAI_API_KEY&envDescription=OpenAI%20API%20key%20for%20the%20semantic%20image%20search%20(see%20example.env).&envLink=https%3A%2F%2Fgithub.com%2Fhey-nicolasklein%2Fphotography%2Fblob%2Fmain%2Fphotography-portfolio%2Fexample.env)
 
-[![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=nextdotjs)](https://nextjs.org/docs) [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-38B2AC?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/docs) [![Vercel](https://img.shields.io/badge/Hosted_on-Vercel-000?logo=vercel&logoColor=white)](https://vercel.com/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)](https://nextjs.org/docs) [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-38B2AC?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/docs) [![Vercel](https://img.shields.io/badge/Hosted_on-Vercel-000?logo=vercel&logoColor=white)](https://vercel.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](#license)
 
-Modern, no-nonsense photography portfolio built with Next.js 15. Content lives in the repo as static JSON and locally-hosted images — no CMS, no backend, no database to run. The UI is animated, mobile-first, and fast by default. You can visit my portfolio at [nicolasklein.photography](https://nicolasklein.photography) ✨
+Modern, no-nonsense photography portfolio built with Next.js 16. Content lives in the repo as static JSON and locally-hosted images — no CMS, no backend, no database to run. The UI is animated, mobile-first, and fast by default. You can visit my portfolio at [nicolasklein.photography](https://nicolasklein.photography) ✨
 
 ![UI Screenshot](public/ui_screenshot.png)
 
 ## Stack
 
-- **Framework**: Next.js 15 (App Router)
+- **Framework**: Next.js 16 (App Router)
 - **Styling**: Tailwind CSS
 - **Animations**: Framer Motion
 - **Content**: Git-based JSON in `content/` + images in `public/images/**` (no CMS)
@@ -98,7 +98,6 @@ Commit the JSON and images together — that's the whole "publish" step.
 pnpm dev        # Run Next.js in development
 pnpm build      # Build for production
 pnpm start      # Start production server (after build)
-pnpm lint       # Lint
 pnpm add-tags   # Generate embeddingDescription for gallery items (see above)
 ```
 
