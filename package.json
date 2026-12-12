@@ -3,6 +3,9 @@
     "version": "0.1.0",
     "private": true,
     "packageManager": "pnpm@10.6.5",
+    "engines": {
+        "node": "26.x"
+    },
     "scripts": {
         "dev": "next dev",
         "build": "next build",
@@ -80,7 +83,7 @@
     "devDependencies": {
         "@next/swc-wasm-nodejs": "15.5.18",
         "@playwright/test": "^1.56.1",
-        "@types/node": "^22",
+        "@types/node": "^26.6.12",
         "@types/react": "^19",
         "@types/react-dom": "^19",
         "dotenv": "^17.2.3",

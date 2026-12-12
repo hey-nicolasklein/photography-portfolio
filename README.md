@@ -30,7 +30,7 @@ Modern, no-nonsense photography portfolio built with Next.js 15. Content lives i
 
 ## Prerequisites
 
-- Node.js 20 or 22
+- Node.js 26 (see `.nvmrc`)
 - pnpm (recommended): `npm i -g pnpm`
 
 ## Quick start (local)
