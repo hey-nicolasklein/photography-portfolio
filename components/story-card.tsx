@@ -26,10 +26,8 @@ export default function StoryCard({ story }: { story: Story }) {
     return (
         <article className="project">
             <div className="project-copy">
-                <div>
-                    <h2>{story.title}</h2>
-                    <p>{story.description}</p>
-                </div>
+                <h2>{story.title}</h2>
+                <p>{story.description}</p>
                 {story.companyLogo && <Image src={story.companyLogo.url} width={90} height={54} alt={story.companyLogo.alt} />}
                 <div className="project-controls">
                     {story.createdAt && <span>{new Date(story.createdAt).toLocaleDateString("de-DE", {
