@@ -81,7 +81,7 @@ function metadataBlock(metadata: GenMetadata): string {
 async function generateDescriptionFromMetadata(metadata: GenMetadata): Promise<string> {
     try {
         const result = await generateObject({
-            model: openai('gpt-5-nano'),
+            model: openai('gpt-5.4-nano'),
             schema: EmbeddingDescriptionSchema,
             prompt: `Write ONE sentence (120-200 characters) that clearly describes the photo for semantic search.
 
@@ -98,7 +98,7 @@ Rules:
         if (typeof value === 'string' && value.trim().length > 0) return compactAndLimit(value, 200);
         // Fallback: attempt text-based generation if object missing
         const textRes = await generateText({
-            model: openai('gpt-5-nano'),
+            model: openai('gpt-5.4-nano'),
             prompt: `ONE sentence (120-200 chars) clear image description for semantic search. Include subject, setting, time/lighting, mood. No line breaks.\n${metadataBlock(metadata)}`,
         });
         return compactAndLimit(textRes.text, 200);
@@ -106,7 +106,7 @@ Rules:
         console.error(`Error generating description from metadata:`, error);
         try {
             const textRes = await generateText({
-                model: openai('gpt-5-nano'),
+                model: openai('gpt-5.4-nano'),
                 prompt: `ONE sentence (120-200 chars) clear image description. Include subject, setting, time/lighting, mood. No line breaks.\n${metadataBlock(metadata)}`,
             });
             return compactAndLimit(textRes.text, 200);
@@ -122,7 +122,7 @@ async function generateDescriptionFromVision(imageData: Uint8Array, metadata: Ge
     try {
         // Vision-based description
         const result = await generateObject({
-            model: openai('gpt-5-nano'),
+            model: openai('gpt-5.4-nano'),
             schema: EmbeddingDescriptionSchema,
             messages: [
                 {

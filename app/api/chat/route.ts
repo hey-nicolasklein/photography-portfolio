@@ -25,7 +25,7 @@ export async function POST(req: Request) {
         }));
 
         const result = streamText({
-            model: openai('gpt-5-nano'),
+            model: openai('gpt-5.4-nano'),
             messages: modelMessages,
             system: `You are a helpful photography assistant with semantic understanding capabilities. You can help users find and display photos from their portfolio.
 
