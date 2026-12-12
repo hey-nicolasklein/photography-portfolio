@@ -31,6 +31,18 @@ test("clearing an empty search restores the gallery", async ({ page }) => {
 test.describe("mobile gallery", () => {
     test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: "reduce" });
 
+    test("mobile menu rows accept taps at either edge", async ({ page }) => {
+        await page.goto("/");
+        for (const [label, path, right] of [["Preise", "/pricing", true], ["Projekte", "/portfolio", false]] as const) {
+            await page.getByRole("button", { name: "Menü" }).tap();
+            const menu = page.locator("#navigation");
+            const panel = await menu.boundingBox();
+            const row = await menu.getByRole("link", { name: label }).boundingBox();
+            await page.touchscreen.tap(panel!.x + (right ? panel!.width - 6 : 6), row!.y + row!.height / 2);
+            await expect(page).toHaveURL(path);
+        }
+    });
+
     test("the QR link opens the sharing dialog with navigation closed", async ({ page }) => {
         await page.goto("/qr");
         const dialog = page.getByRole("dialog", { name: "Website teilen" });

@@ -530,15 +530,17 @@ button { cursor: pointer; }
     inset: calc(100% + 8px) 0 auto;
     max-height: calc(100dvh - var(--brand-height) - 32px - env(safe-area-inset-top));
     overflow-y: auto;
-    padding: 18px 24px;
+    padding-block: 18px;
     background: var(--paper);
     border-radius: 24px;
     animation: show-menu .28s var(--ease);
   }
-  .masthead nav { flex-direction: column; align-items: flex-start; }
-  .masthead nav a { width: auto; font-size: 19px; text-align: left; }
+  .masthead nav { flex-direction: column; }
+  .masthead nav a { width: 100%; padding-inline: 24px; font-size: 19px; text-align: left; }
+  .masthead nav a:active { background: #f2e6d3; }
+  .masthead nav a:focus-visible { outline-offset: -3px; }
   .masthead nav a[aria-current] { color: var(--accent); }
-  .header-actions { margin: 12px 0 0 -11px; }
+  .header-actions { margin: 12px 0 0 13px; }
   .masthead[data-open=true] .gallery-tools { visibility: hidden; }
   .gallery-tools { padding-inline: 10px; margin-block: 6px; }
 }
