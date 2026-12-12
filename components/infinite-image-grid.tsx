@@ -5,7 +5,7 @@ import { motion, useSpring, useMotionValue, useTransform, useScroll } from "fram
 import Image from "next/image";
 import { useInView } from "react-intersection-observer";
 import Masonry from "react-masonry-css";
-import { Sun, Camera, Heart, SearchX } from "lucide-react";
+import { Sun, Camera, SearchX } from "lucide-react";
 import { useLightbox } from "@/hooks/use-lightbox";
 import LightboxPortal from "./lightbox-portal";
 import ContactCard from "./contact-card";
@@ -776,7 +776,7 @@ export default function InfiniteImageGrid({ initialImages, bio, stories, searchQ
                             transition={{ delay: 0.3, duration: 0.5 }}
                         >
                             <h3 className="text-xl font-bold text-gray-800">
-                                Das war's erstmal!
+                                Das war&apos;s erstmal!
                             </h3>
                             <p className="text-gray-600 max-w-md mx-auto leading-relaxed">
                                 Du hast alle bisherigen Erinnerungen gesehen. 

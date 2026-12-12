@@ -18,7 +18,7 @@ export function ImageCanvas({ images, query }: ImageCanvasProps) {
                         Ask me to show you some photos!
                     </p>
                     <p className="text-muted-foreground/60 text-sm mt-2">
-                        Try: "Show me wedding photos" or "Display Vinny images"
+                        Try: &quot;Show me wedding photos&quot; or &quot;Display Vinny images&quot;
                     </p>
                 </div>
             </div>

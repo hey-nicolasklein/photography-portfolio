@@ -29,7 +29,7 @@ export default function ShareModal() {
         setResolvedUrl(siteOrigin);
     }, []);
 
-    const canWebShare = useMemo(() => typeof navigator !== "undefined" && !!(navigator as any).share, []);
+    const canWebShare = useMemo(() => typeof navigator !== "undefined" && typeof navigator.share === "function", []);
 
     const toggleModal = () => {
         setIsOpen(!isOpen);
@@ -44,8 +44,8 @@ export default function ShareModal() {
 
     async function handleSystemShare() {
         try {
-            if ((navigator as any).share) {
-                await (navigator as any).share({
+            if (typeof navigator.share === "function") {
+                await navigator.share({
                     title: "Nicolas Klein Photography",
                     text: "Fotografie Portfolio",
                     url: resolvedUrl,

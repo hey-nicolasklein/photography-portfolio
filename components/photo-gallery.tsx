@@ -26,15 +26,6 @@ export default function PhotoGallery({ galleryItems }: PhotoGalleryProps) {
         category: item.category,
     }));
 
-    // If no gallery items are available, don't render anything
-    if (photos.length === 0) {
-        return (
-            <div className="flex items-center justify-center h-64 text-gray-500">
-                <p>No gallery items available</p>
-            </div>
-        );
-    }
-
     const checkScrollability = () => {
         const el = scrollRef.current;
         if (!el) return;
@@ -61,6 +52,15 @@ export default function PhotoGallery({ galleryItems }: PhotoGalleryProps) {
             };
         }
     }, []);
+
+    // If no gallery items are available, don't render anything
+    if (photos.length === 0) {
+        return (
+            <div className="flex items-center justify-center h-64 text-gray-500">
+                <p>No gallery items available</p>
+            </div>
+        );
+    }
 
     const scroll = (direction: "left" | "right") => {
         const el = scrollRef.current;

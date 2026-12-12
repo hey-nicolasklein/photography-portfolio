@@ -98,6 +98,8 @@ Commit the JSON and images together — that's the whole "publish" step.
 pnpm dev        # Run Next.js in development
 pnpm build      # Build for production
 pnpm start      # Start production server (after build)
+pnpm lint       # Lint with ESLint
+pnpm typecheck  # Type-check with tsc
 pnpm add-tags   # Generate embeddingDescription for gallery items (see above)
 ```
 

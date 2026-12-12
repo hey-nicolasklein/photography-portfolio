@@ -188,8 +188,8 @@ export async function GET(request: NextRequest) {
       width: 1200,
       height: 630,
     });
-  } catch (e: any) {
-    console.log(`Failed to generate dynamic OG image: ${e.message}`);
+  } catch (e) {
+    console.log(`Failed to generate dynamic OG image: ${e instanceof Error ? e.message : String(e)}`);
     // Redirect to static fallback image
     return Response.redirect('/og-default.svg', 302);
   }

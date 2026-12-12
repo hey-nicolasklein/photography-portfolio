@@ -91,7 +91,7 @@ export async function getAllImagesWithMetadata(): Promise<ImageMetadata[]> {
         const images: ImageMetadata[] = [];
 
         // Add gallery items
-        galleryItems.forEach((item: any) => {
+        galleryItems.forEach((item) => {
             // Extract tags from caption field first (where we write semantic tags), fallback to alt text
             const captionText = item.caption || '';
             const altText = item.alt || '';

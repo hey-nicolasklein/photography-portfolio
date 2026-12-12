@@ -2,11 +2,13 @@ import { NextResponse } from "next/server";
 import { getGalleryItems, getPortfolioItems, getStoryImageFrames, imageFrameId } from "@/lib/strapi";
 
 // Simple in-memory cache to avoid fetching same data repeatedly
-let cachedAllItems: any[] | null = null;
+type PortfolioImage = { id: number; src: string; alt: string; category: string };
+
+let cachedAllItems: PortfolioImage[] | null = null;
 let lastFetchTime = 0;
 const CACHE_DURATION = 86400000; // 24 hours
 
-async function getAllItems() {
+async function getAllItems(): Promise<PortfolioImage[]> {
     const now = Date.now();
     
     // Return cached items if still fresh

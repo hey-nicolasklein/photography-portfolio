@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Camera, MapPin, Mail, Aperture, PartyPopper, Trophy } from "lucide-react";
 import { Instagram } from "@/components/icons/instagram";
 import Header from "@/components/header";

@@ -10,6 +10,7 @@
         "dev": "next dev",
         "build": "next build",
         "start": "next start",
+        "lint": "eslint .",
         "add-tags": "tsx scripts/add-semantic-tags.ts",
         "add-tags:vision": "tsx scripts/add-semantic-tags.ts --vision",
         "add-tags:dry-run": "tsx scripts/add-semantic-tags.ts --dry-run",
@@ -53,9 +54,11 @@
         "@types/react": "^19.3.3",
         "@types/react-dom": "^19.3.0",
         "dotenv": "^18.0.10",
+        "eslint": "^9.39.5",
+        "eslint-config-next": "16.5.1",
         "postcss": "^8.5.35",
         "tailwindcss": "^4.3.5",
         "tsx": "^4.23.15",
-        "typescript": "^7.0.2"
+        "typescript": "^6.0.3"
     }
 }

@@ -94,7 +94,7 @@ Rules:
 - No lists. No line breaks. No prefixes. No hashtags.
 - Prefer concise, concrete wording.`,
         });
-        const value = (result as any)?.object?.embeddingDescription;
+        const value = result.object?.embeddingDescription;
         if (typeof value === 'string' && value.trim().length > 0) return compactAndLimit(value, 200);
         // Fallback: attempt text-based generation if object missing
         const textRes = await generateText({
@@ -110,7 +110,7 @@ Rules:
                 prompt: `ONE sentence (120-200 chars) clear image description. Include subject, setting, time/lighting, mood. No line breaks.\n${metadataBlock(metadata)}`,
             });
             return compactAndLimit(textRes.text, 200);
-        } catch (e) {
+        } catch {
             return [metadata.title, metadata.description, metadata.alt, metadata.category]
                 .filter(Boolean)
                 .join(' ') || 'Photograph';
@@ -139,16 +139,16 @@ Rules:
 - Include: key subject(s), setting/location, time of day or lighting, mood.
 - No lists. No line breaks. No prefixes.`,
                         },
-                        ({
+                        {
                             type: 'image',
                             image: imageData,
-                            detail: 'low',
-                        } as any),
+                            providerOptions: { openai: { imageDetail: 'low' } },
+                        },
                     ],
                 },
             ],
         });
-        const value = (result as any)?.object?.embeddingDescription;
+        const value = result.object?.embeddingDescription;
         if (typeof value === 'string' && value.trim().length > 0) return compactAndLimit(value, 200);
         // Fallback to metadata-only if parsing failed
         return compactAndLimit(await generateDescriptionFromMetadata(metadata), 200);
@@ -157,7 +157,7 @@ Rules:
         // Fallback to metadata-based generation
         try {
             return compactAndLimit(await generateDescriptionFromMetadata(metadata), 200);
-        } catch (e) {
+        } catch {
             // Last resort
             return [metadata.title, metadata.description, metadata.alt, metadata.category]
                 .filter(Boolean)

@@ -32,7 +32,7 @@ export default function QrShareDialog({ open, onOpenChange, url, bio }: QrShareD
     setResolvedUrl(url ?? siteOrigin);
   }, [url]);
 
-  const canWebShare = useMemo(() => typeof navigator !== "undefined" && !!(navigator as any).share, []);
+  const canWebShare = useMemo(() => typeof navigator !== "undefined" && typeof navigator.share === "function", []);
 
   async function handleCopy() {
     try {
@@ -43,8 +43,8 @@ export default function QrShareDialog({ open, onOpenChange, url, bio }: QrShareD
 
   async function handleSystemShare() {
     try {
-      if ((navigator as any).share) {
-        await (navigator as any).share({
+      if (typeof navigator.share === "function") {
+        await navigator.share({
           title: "Nicolas Klein Photography",
           text: "Fotografie Portfolio",
           url: resolvedUrl,
