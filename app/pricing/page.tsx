@@ -61,19 +61,19 @@ export default function Pricing() {
 
                                     <div className="space-y-4 mb-8">
                                         <div className="flex items-start">
-                                            <CheckCircle size={16} className="mr-3 mt-1 text-gray-600 flex-shrink-0" />
+                                            <CheckCircle size={16} className="mr-3 mt-1 text-gray-600 shrink-0" />
                                             <span className="text-sm font-light">Bis zu 4 Stunden Shooting</span>
                                         </div>
                                         <div className="flex items-start">
-                                            <CheckCircle size={16} className="mr-3 mt-1 text-gray-600 flex-shrink-0" />
+                                            <CheckCircle size={16} className="mr-3 mt-1 text-gray-600 shrink-0" />
                                             <span className="text-sm font-light">Alle bearbeiteten Bilder in hoher Auflösung</span>
                                         </div>
                                         <div className="flex items-start">
-                                            <CheckCircle size={16} className="mr-3 mt-1 text-gray-600 flex-shrink-0" />
+                                            <CheckCircle size={16} className="mr-3 mt-1 text-gray-600 shrink-0" />
                                             <span className="text-sm font-light">Online-Galerie für 30 Tage</span>
                                         </div>
                                         <div className="flex items-start">
-                                            <CheckCircle size={16} className="mr-3 mt-1 text-gray-600 flex-shrink-0" />
+                                            <CheckCircle size={16} className="mr-3 mt-1 text-gray-600 shrink-0" />
                                             <span className="text-sm font-light">Nutzungsrechte für persönliche Zwecke</span>
                                         </div>
                                     </div>
@@ -118,23 +118,23 @@ export default function Pricing() {
 
                                     <div className="space-y-4 mb-8">
                                         <div className="flex items-start">
-                                            <CheckCircle size={16} className="mr-3 mt-1 text-gray-300 flex-shrink-0" />
+                                            <CheckCircle size={16} className="mr-3 mt-1 text-gray-300 shrink-0" />
                                             <span className="text-sm font-light">Bis zu 8 Stunden Begleitung</span>
                                         </div>
                                         <div className="flex items-start">
-                                            <CheckCircle size={16} className="mr-3 mt-1 text-gray-300 flex-shrink-0" />
+                                            <CheckCircle size={16} className="mr-3 mt-1 text-gray-300 shrink-0" />
                                             <span className="text-sm font-light">Alle bearbeiteten Bilder in hoher Auflösung</span>
                                         </div>
                                         <div className="flex items-start">
-                                            <CheckCircle size={16} className="mr-3 mt-1 text-gray-300 flex-shrink-0" />
+                                            <CheckCircle size={16} className="mr-3 mt-1 text-gray-300 shrink-0" />
                                             <span className="text-sm font-light">Online-Galerie für 90 Tage</span>
                                         </div>
                                         <div className="flex items-start">
-                                            <CheckCircle size={16} className="mr-3 mt-1 text-gray-300 flex-shrink-0" />
+                                            <CheckCircle size={16} className="mr-3 mt-1 text-gray-300 shrink-0" />
                                             <span className="text-sm font-light">Erweiterte Nutzungsrechte</span>
                                         </div>
                                         <div className="flex items-start">
-                                            <CheckCircle size={16} className="mr-3 mt-1 text-gray-300 flex-shrink-0" />
+                                            <CheckCircle size={16} className="mr-3 mt-1 text-gray-300 shrink-0" />
                                             <span className="text-sm font-light">Vorbesprechung und Locationbesichtigung</span>
                                         </div>
                                     </div>

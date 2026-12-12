@@ -90,7 +90,7 @@ export default function PhotoGallery({ galleryItems }: PhotoGalleryProps) {
                         {photos.map((photo, index) => (
                             <motion.div
                                 key={index}
-                                className="min-w-[85vw] md:min-w-[40vw] lg:min-w-[33.33vw] h-[50vh] md:h-[70vh] flex-shrink-0 snap-center px-1"
+                                className="min-w-[85vw] md:min-w-[40vw] lg:min-w-[33.33vw] h-[50vh] md:h-[70vh] shrink-0 snap-center px-1"
                             >
                                 <GalleryItem
                                     photo={photo}

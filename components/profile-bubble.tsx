@@ -91,7 +91,7 @@ export default function ProfileBubble({ imageUrl, alt, message, size = "md", onC
       {message ? (
         <div className="relative mt-3 z-0">
           <div className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 bg-muted" />
-          <div className={`rounded-2xl bg-muted px-3 py-2 text-sm text-muted-foreground shadow-sm text-center ${
+          <div className={`rounded-2xl bg-muted px-3 py-2 text-sm text-muted-foreground shadow-xs text-center ${
             onClick ? "pb-1" : ""
           }`}>
             {message}

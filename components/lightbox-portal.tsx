@@ -211,7 +211,7 @@ export default function LightboxPortal({ images, initialIndex, isOpen, onClose }
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 bg-black/95 z-[9999] flex items-center justify-center"
+          className="fixed inset-0 bg-black/95 z-9999 flex items-center justify-center"
           onClick={handleClose}
           style={{ touchAction: "none" }}
           initial={{ opacity: 0 }}
@@ -221,7 +221,7 @@ export default function LightboxPortal({ images, initialIndex, isOpen, onClose }
         >
       {/* Close button */}
       <motion.button
-        className="absolute top-4 right-4 z-[10000] p-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full text-white border border-white/20 transition-all"
+        className="absolute top-4 right-4 z-10000 p-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full text-white border border-white/20 transition-all"
         onClick={(e) => {
           e.stopPropagation()
           e.preventDefault()
@@ -254,7 +254,7 @@ export default function LightboxPortal({ images, initialIndex, isOpen, onClose }
 
       {/* Navigation - Previous */}
       <motion.button
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-[10000] p-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full text-white border border-white/20 transition-all"
+        className="absolute left-4 top-1/2 -translate-y-1/2 z-10000 p-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full text-white border border-white/20 transition-all"
         onClick={(e) => {
           e.stopPropagation()
           e.preventDefault()
@@ -289,7 +289,7 @@ export default function LightboxPortal({ images, initialIndex, isOpen, onClose }
 
       {/* Navigation - Next */}
       <motion.button
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-[10000] p-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full text-white border border-white/20 transition-all"
+        className="absolute right-4 top-1/2 -translate-y-1/2 z-10000 p-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full text-white border border-white/20 transition-all"
         onClick={(e) => {
           e.stopPropagation()
           e.preventDefault()
@@ -370,7 +370,7 @@ export default function LightboxPortal({ images, initialIndex, isOpen, onClose }
       </motion.div>
 
       {/* Image counter */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-[10000]">
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10000">
         <motion.div
           className="bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full text-white text-sm border border-white/20"
           key={currentIndex}

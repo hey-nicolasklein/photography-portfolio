@@ -69,7 +69,7 @@ export default function QrShareDialog({ open, onOpenChange, url, bio }: QrShareD
             />
           )}
 
-          <div className="bg-white p-4 rounded-md shadow-sm">
+          <div className="bg-white p-4 rounded-md shadow-xs">
             <div className="aspect-square min-w-[50px] max-w-[320px] w-[150px] sm:w-[320px]">
               <StyledQrCode value={resolvedUrl} size={typeof window !== "undefined" && window.innerWidth >= 640 ? 320 : 150} />
             </div>

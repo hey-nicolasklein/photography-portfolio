@@ -137,7 +137,7 @@ export default function StoriesCard({ stories }: StoriesCardProps) {
                                     </div>
                                     
                                     {/* Fade overlay with button */}
-                                    <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/80 to-transparent flex items-end justify-center pb-4">
+                                    <div className="absolute inset-0 bg-linear-to-t from-gray-900 via-gray-900/80 to-transparent flex items-end justify-center pb-4">
                                         <Link 
                                             href="/portfolio"
                                             className="inline-flex items-center justify-center bg-white text-black px-6 py-3 uppercase tracking-wider text-sm font-semibold hover:bg-gray-100 transition-colors duration-300 group rounded-sm"

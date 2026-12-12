@@ -69,7 +69,7 @@ export default function GalleryItem({
             <AnimatePresence>
                 {isHovered && (
                     <motion.div
-                        className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex flex-col items-center justify-center"
+                        className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent flex flex-col items-center justify-center"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}

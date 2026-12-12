@@ -140,7 +140,7 @@ export default function MobileMenu({ links }: MobileMenuProps) {
             <div className="md:hidden w-[40px] h-[40px] flex items-center justify-center">
                 <motion.button
                     onClick={toggleMenu}
-                    className="p-2 text-black focus:outline-none z-[10000] relative mobile-menu-button flex items-center justify-center w-[40px] h-[40px]"
+                    className="p-2 text-black focus:outline-hidden z-10000 relative mobile-menu-button flex items-center justify-center w-[40px] h-[40px]"
                     aria-label={isOpen ? "Close menu" : "Open menu"}
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
@@ -154,7 +154,7 @@ export default function MobileMenu({ links }: MobileMenuProps) {
                 <AnimatePresence>
                     {isOpen && (
                         <motion.div
-                            className="fixed z-[9999] bg-white/95 backdrop-blur-2xl text-black"
+                            className="fixed z-9999 bg-white/95 backdrop-blur-2xl text-black"
                             initial="closed"
                             animate="open"
                             exit="closed"
@@ -178,7 +178,7 @@ export default function MobileMenu({ links }: MobileMenuProps) {
                                 </div>
                                 <motion.button
                                     onClick={toggleMenu}
-                                    className="p-2 text-black focus:outline-none z-[10000] relative w-[40px] h-[40px] flex items-center justify-center"
+                                    className="p-2 text-black focus:outline-hidden z-10000 relative w-[40px] h-[40px] flex items-center justify-center"
                                     aria-label="Close menu"
                                     whileHover={{ scale: 1.1 }}
                                     whileTap={{ scale: 0.9 }}

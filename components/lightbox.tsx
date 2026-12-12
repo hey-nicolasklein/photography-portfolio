@@ -198,13 +198,13 @@ export default function Lightbox({ images, initialIndex, isOpen, onClose }: Ligh
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[9999] bg-black/95 backdrop-blur-md flex items-center justify-center"
+            className="fixed inset-0 z-9999 bg-black/95 backdrop-blur-md flex items-center justify-center"
             onClick={handleCloseClick}
             style={{ touchAction: "none" }}
           >
             {/* Close button */}
             <button
-              className="absolute top-6 right-6 md:top-8 md:right-8 z-[10000] p-3 bg-black/70 rounded-full text-white hover:bg-black/90 transition-colors"
+              className="absolute top-6 right-6 md:top-8 md:right-8 z-10000 p-3 bg-black/70 rounded-full text-white hover:bg-black/90 transition-colors"
               onClick={handleCloseClick}
               aria-label="Close lightbox"
               style={{ touchAction: "manipulation" }}
@@ -214,7 +214,7 @@ export default function Lightbox({ images, initialIndex, isOpen, onClose }: Ligh
 
             {/* Help button - only visible on desktop */}
             <button
-              className="hidden md:block absolute top-8 right-24 z-[10000] p-3 bg-black/70 rounded-full text-white hover:bg-black/90 transition-colors"
+              className="hidden md:block absolute top-8 right-24 z-10000 p-3 bg-black/70 rounded-full text-white hover:bg-black/90 transition-colors"
               onClick={(e) => {
                 e.stopPropagation()
                 e.preventDefault()
@@ -228,7 +228,7 @@ export default function Lightbox({ images, initialIndex, isOpen, onClose }: Ligh
 
             {/* Share button - positioned differently on mobile */}
             <button
-              className="absolute top-6 right-20 md:top-8 md:right-40 z-[10000] p-3 bg-black/70 rounded-full text-white hover:bg-black/90 transition-colors"
+              className="absolute top-6 right-20 md:top-8 md:right-40 z-10000 p-3 bg-black/70 rounded-full text-white hover:bg-black/90 transition-colors"
               onClick={handleShare}
               aria-label="Share image"
               style={{ touchAction: "manipulation" }}
@@ -243,7 +243,7 @@ export default function Lightbox({ images, initialIndex, isOpen, onClose }: Ligh
                   initial={{ opacity: 0, y: -20 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -20 }}
-                  className="absolute top-24 right-6 md:top-28 md:right-8 z-[10000] bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg"
+                  className="absolute top-24 right-6 md:top-28 md:right-8 z-10000 bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg"
                 >
                   Link kopiert!
                 </motion.div>
@@ -257,7 +257,7 @@ export default function Lightbox({ images, initialIndex, isOpen, onClose }: Ligh
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
-                  className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-[10001] bg-black/90 text-white p-6 rounded-lg shadow-2xl max-w-sm"
+                  className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10001 bg-black/90 text-white p-6 rounded-lg shadow-2xl max-w-sm"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <h3 className="text-lg font-semibold mb-4">Tastenkombinationen</h3>
@@ -290,7 +290,7 @@ export default function Lightbox({ images, initialIndex, isOpen, onClose }: Ligh
 
             {/* Navigation - Previous */}
             <button
-              className="absolute left-4 z-[10000] p-3 bg-black/70 rounded-full text-white hover:bg-black/90 transition-colors"
+              className="absolute left-4 z-10000 p-3 bg-black/70 rounded-full text-white hover:bg-black/90 transition-colors"
               onClick={(e) => {
                 e.stopPropagation()
                 e.preventDefault()
@@ -304,7 +304,7 @@ export default function Lightbox({ images, initialIndex, isOpen, onClose }: Ligh
 
             {/* Navigation - Next */}
             <button
-              className="absolute right-4 z-[10000] p-3 bg-black/70 rounded-full text-white hover:bg-black/90 transition-colors"
+              className="absolute right-4 z-10000 p-3 bg-black/70 rounded-full text-white hover:bg-black/90 transition-colors"
               onClick={(e) => {
                 e.stopPropagation()
                 e.preventDefault()
@@ -360,7 +360,7 @@ export default function Lightbox({ images, initialIndex, isOpen, onClose }: Ligh
             </div>
 
             {/* Image counter */}
-            <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-black/70 px-3 py-1 rounded-full text-white text-sm z-[10000]">
+            <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-black/70 px-3 py-1 rounded-full text-white text-sm z-10000">
               {currentIndex + 1} / {images.length}
             </div>
           </motion.div>

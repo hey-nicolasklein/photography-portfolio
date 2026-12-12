@@ -39,12 +39,12 @@ const ImageSkeleton = ({ index }: { index: number }) => {
             }}
         >
             <div 
-                className="relative overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100 border border-gray-100"
+                className="relative overflow-hidden bg-linear-to-br from-gray-50 to-gray-100 border border-gray-100"
                 style={{ height: `${randomHeight}px` }}
             >
                 {/* Animated gradient overlay */}
                 <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent"
+                    className="absolute inset-0 bg-linear-to-r from-transparent via-white/40 to-transparent"
                     initial={{ x: "-100%" }}
                     animate={{ x: "100%" }}
                     transition={{
@@ -83,7 +83,7 @@ const ImageSkeleton = ({ index }: { index: number }) => {
                 />
                 
                 {/* Bottom fade effect */}
-                <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-gray-100/80 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 h-8 bg-linear-to-t from-gray-100/80 to-transparent" />
             </div>
         </motion.div>
     );

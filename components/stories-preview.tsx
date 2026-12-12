@@ -46,7 +46,7 @@ export default function StoriesPreview({ stories }: StoriesPreviewProps) {
                             }}
                         >
                             <TiltCard className="h-[400px]" tiltAmount={2}>
-                                <div className="relative h-full bg-gradient-to-br from-white via-gray-50 to-gray-100 overflow-hidden shadow-xl border border-gray-200/80 hover:shadow-2xl transition-shadow duration-500">
+                                <div className="relative h-full bg-linear-to-br from-white via-gray-50 to-gray-100 overflow-hidden shadow-xl border border-gray-200/80 hover:shadow-2xl transition-shadow duration-500">
                                     {/* Image Container */}
                                     <div className="relative h-[60%] overflow-hidden">
                                         {story.images && story.images.length > 0 && (
@@ -59,7 +59,7 @@ export default function StoriesPreview({ stories }: StoriesPreviewProps) {
                                             />
                                         )}
                                         {/* Gradient overlay */}
-                                        {/* <div className="absolute bottom-4 left-0 right-0 h-1/4 bg-gradient-to-t from-white to-transparent"></div> */}
+                                        {/* <div className="absolute bottom-4 left-0 right-0 h-1/4 bg-linear-to-t from-white to-transparent"></div> */}
                                         
                                         {/* Image count badge */}
                                         <div className="absolute top-4 right-4 bg-gray-900/70 backdrop-blur-sm text-white text-xs px-2 py-1 rounded-full">

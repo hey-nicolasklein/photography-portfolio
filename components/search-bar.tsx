@@ -180,7 +180,7 @@ export default function SearchBar({
                         onFocus={() => setIsFocused(true)}
                         onBlur={() => setIsFocused(false)}
                         placeholder={placeholder || "Suche nach Bildern..."}
-                        className="w-full h-14 pl-12 pr-12 text-base md:text-lg text-gray-900 bg-white border border-gray-900 transition-all duration-200 placeholder:text-transparent focus:border-black focus:outline-none focus:ring-0 focus-visible:ring-0 hover:border-gray-900 rounded-none"
+                        className="w-full h-14 pl-12 pr-12 text-base md:text-lg text-gray-900 bg-white border border-gray-900 transition-all duration-200 placeholder:text-transparent focus:border-black focus:outline-hidden focus:ring-0 focus-visible:ring-0 hover:border-gray-900 rounded-none"
                     />
                     <AnimatePresence mode="wait">
                         {isHintVisible && query.length === 0 && (
@@ -200,7 +200,7 @@ export default function SearchBar({
                 {query && (
                     <button
                         onClick={handleClear}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-all duration-200 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-black/20 rounded-full p-1"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-all duration-200 hover:scale-110 focus:outline-hidden focus:ring-2 focus:ring-black/20 rounded-full p-1"
                         aria-label="Clear search"
                         type="button"
                     >

@@ -42,7 +42,7 @@ function AnimatedNavLink({ href, children, isActive }: NavLinkProps) {
                 {/* Active state underline */}
                 {isActive && (
                     <motion.div
-                        className="absolute bottom-0 left-0 h-[1px] bg-black"
+                        className="absolute bottom-0 left-0 h-px bg-black"
                         initial={{ width: "100%" }}
                         layoutId="activeUnderline"
                         transition={{
@@ -56,7 +56,7 @@ function AnimatedNavLink({ href, children, isActive }: NavLinkProps) {
                 {/* Hover state underline */}
                 {!isActive && (
                     <motion.div
-                        className="absolute bottom-0 left-0 h-[1px] bg-black"
+                        className="absolute bottom-0 left-0 h-px bg-black"
                         initial={{ width: 0 }}
                         whileHover={{
                             width: "100%",
@@ -79,7 +79,7 @@ function AnimatedNavLink({ href, children, isActive }: NavLinkProps) {
 export default function Header({ currentPage = "home", onLogoClick }: HeaderProps) {
     return (
         <header
-            className="sticky top-0 z-[55] bg-white/80 backdrop-blur-xl md:bg-white border-b border-gray-200"
+            className="sticky top-0 z-55 bg-white/80 backdrop-blur-xl md:bg-white border-b border-gray-200"
         >
             <div className="mx-4 md:mx-8 px-4 pb-4 md:py-6 flex justify-between items-center pt-[calc(1rem+env(safe-area-inset-top))] md:pt-6">
                 <div className="min-w-0 pr-2 md:pr-8">
@@ -100,8 +100,8 @@ export default function Header({ currentPage = "home", onLogoClick }: HeaderProp
                     )}
                 </div>
                 
-                <div className="flex items-center space-x-2 sm:space-x-4">
-                    <nav className="hidden md:flex space-x-8 items-center">
+                <div className="flex items-center gap-2 sm:gap-4">
+                    <nav className="hidden md:flex gap-8 items-center">
                         <AnimatedNavLink
                             href="/"
                             isActive={currentPage === "home"}
@@ -131,7 +131,7 @@ export default function Header({ currentPage = "home", onLogoClick }: HeaderProp
                         </AnimatedNavLink>
                     </nav>
                     
-                    <div className="flex items-center space-x-2 sm:space-x-4 relative z-[100]">
+                    <div className="flex items-center gap-2 sm:gap-4 relative z-100">
                         <motion.div className="hidden sm:block w-[28px] h-[28px] flex items-center justify-center"
                             whileHover={{
                                 scale: 1.1,

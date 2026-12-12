@@ -23,7 +23,7 @@ export default function IntroCard({ bio }: IntroCardProps) {
         >
             <div className="bg-white text-black h-full flex flex-col relative overflow-hidden">
                 {/* Profile Image Section - Portrait Photo Aspect Ratio */}
-                <div className="relative aspect-[3/4] sm:aspect-[3/4]">
+                <div className="relative aspect-3/4 sm:aspect-3/4">
                     <Image
                         src={bio?.profileImage || "/photographer.png"}
                         alt={bio?.profileImageAlt || "Nicolas Klein - Photographer"}
@@ -33,10 +33,10 @@ export default function IntroCard({ bio }: IntroCardProps) {
                         priority
                     />
                     {/* Enhanced gradient overlay - more subtle on mobile, stronger on desktop */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-transparent to-transparent sm:from-black/90 sm:via-black/30 sm:to-transparent"></div>
+                    <div className="absolute inset-0 bg-linear-to-t from-black/95 via-transparent to-transparent sm:from-black/90 sm:via-black/30 sm:to-transparent"></div>
                     
                     {/* Bio content overlay - only bottom third on mobile, more coverage on desktop */}
-                    <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 text-white bg-gradient-to-t from-black/80 via-black/40 to-transparent sm:from-black/60 sm:to-transparent">
+                    <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 text-white bg-linear-to-t from-black/80 via-black/40 to-transparent sm:from-black/60 sm:to-transparent">
                         <div className="mb-2 sm:mb-4">
                             {/* Name with camera icon */}
                             <div className="flex items-center mb-2 sm:mb-3">

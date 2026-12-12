@@ -87,7 +87,7 @@ export default function StoryCard({
 
     if (shuffledImages.length === 0) {
         return (
-            <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+            <div className="bg-white rounded-xl shadow-xs border border-gray-100 overflow-hidden">
                 <div className="p-8 text-center">
                     <div className="text-4xl mb-4 opacity-30">📸</div>
                     <h3 className="text-xl font-semibold text-gray-900 mb-2">
@@ -117,7 +117,7 @@ export default function StoryCard({
                         {shuffledImages.map((image, imageIndex) => (
                             <motion.div
                                 key={image.id}
-                                className="min-w-[85vw] md:min-w-[40vw] lg:min-w-[33.33vw] h-[70vh] flex-shrink-0 snap-center px-1"
+                                className="min-w-[85vw] md:min-w-[40vw] lg:min-w-[33.33vw] h-[70vh] shrink-0 snap-center px-1"
                             >
                                 <div
                                     className="relative w-full h-full cursor-pointer group overflow-hidden rounded-lg bg-gray-100"
@@ -221,7 +221,7 @@ export default function StoryCard({
                                 {story.title}
                             </h2>
 
-                            <p className="text-lg md:text-lg text-gray-600 leading-relaxed mb-6 break-words">
+                            <p className="text-lg md:text-lg text-gray-600 leading-relaxed mb-6 wrap-break-word">
                                 {story.description}
                             </p>
 
@@ -264,7 +264,7 @@ export default function StoryCard({
 
                         {/* Company Logo */}
                         {story.companyLogo && (
-                            <div className="flex-shrink-0">
+                            <div className="shrink-0">
                                 <div className="relative w-20 h-12 md:w-24 md:h-14">
                                     <Image
                                         src={story.companyLogo.url}

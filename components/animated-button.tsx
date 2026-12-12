@@ -27,8 +27,8 @@ export default function AnimatedButton({
     };
 
     const shineClasses = {
-        light: "bg-gradient-to-r from-transparent via-white/20 to-transparent",
-        dark: "bg-gradient-to-r from-transparent via-black/20 to-transparent"
+        light: "bg-linear-to-r from-transparent via-white/20 to-transparent",
+        dark: "bg-linear-to-r from-transparent via-black/20 to-transparent"
     };
 
     return (

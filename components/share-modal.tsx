@@ -101,7 +101,7 @@ export default function ShareModal() {
         <>
             <button
                 onClick={toggleModal}
-                className="flex items-center justify-center text-black transition-colors duration-300 focus:outline-none"
+                className="flex items-center justify-center text-black transition-colors duration-300 focus:outline-hidden"
                 aria-label="Teilen"
             >
                 <Share2 size={20} />
@@ -111,7 +111,7 @@ export default function ShareModal() {
                 <AnimatePresence>
                     {isOpen && (
                         <motion.div
-                            className="fixed z-[9999] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+                            className="fixed z-9999 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
                             initial="closed"
                             animate="open"
                             exit="closed"
@@ -136,7 +136,7 @@ export default function ShareModal() {
                                 {/* Close button */}
                                 <button
                                     onClick={toggleModal}
-                                    className="absolute top-4 right-4 p-2 text-gray-500 hover:text-black transition-colors focus:outline-none z-10"
+                                    className="absolute top-4 right-4 p-2 text-gray-500 hover:text-black transition-colors focus:outline-hidden z-10"
                                     aria-label="Close"
                                 >
                                     <X size={24} />
@@ -146,7 +146,7 @@ export default function ShareModal() {
                                 <div className="flex flex-col items-center gap-6 p-6 pt-12">
                                     <h2 className="text-2xl font-bold tracking-wider uppercase text-black">Website Teilen</h2>
 
-                                    <div className="bg-white p-4 rounded-md shadow-sm border border-gray-100">
+                                    <div className="bg-white p-4 rounded-md shadow-xs border border-gray-100">
                                         <div className="aspect-square min-w-[50px] max-w-[320px] w-[150px] sm:w-[280px]">
                                             <StyledQrCode
                                                 value={resolvedUrl}
