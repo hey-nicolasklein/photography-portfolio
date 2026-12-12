@@ -1,3 +1,4 @@
+import { SearchHandoff } from "@/components/search-handoff";
 import type React from "react";
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, Newsreader } from "next/font/google";
@@ -145,7 +146,7 @@ export default function RootLayout({
                         __html: JSON.stringify(generatePhotographerStructuredData()),
                     }}
                 />
-                {children}
+                <SearchHandoff>{children}</SearchHandoff>
                 <Toaster />
                 <SpeedInsights />
                 <Analytics />

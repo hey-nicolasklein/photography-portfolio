@@ -1,6 +1,8 @@
 "use client";
 
-import { useMemo, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { SearchDraft } from "@/components/search-handoff";
+import { useContext, useMemo, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Grid2x2, Grid3x3, Search, Shuffle, X } from "lucide-react";
@@ -41,12 +43,35 @@ export default function HomeClient({ galleryItems, searchIndex }: {
     const [dense, setDense] = useState(false);
     const [search, setSearch] = useState(false);
     const [query, setQuery] = useState("");
+    const draftRef = useContext(SearchDraft);
     const input = useRef<HTMLInputElement>(null);
     const [index, setIndex] = useState<number | null>(null);
     const term = query.trim().length >= 2 ? query.trim() : "";
     const grid = useRef<HTMLDivElement>(null);
     const anchor = useRef<Element | null>(null);
     const previous = useRef({ photos, filter, dense });
+
+    useLayoutEffect(() => {
+        if (filter !== "Porträts" || index !== null) return;
+        const mobile = matchMedia("(max-width: 900px)");
+        const clearPortrait = () => { if (mobile.matches) setFilter("Alle"); };
+        clearPortrait();
+        mobile.addEventListener("change", clearPortrait);
+        return () => mobile.removeEventListener("change", clearPortrait);
+    }, [filter, index]);
+
+    useLayoutEffect(() => {
+        if (new URLSearchParams(location.search).get("search") !== "1") return;
+        scrollToStart();
+        setSearch(true);
+        if (draftRef) setQuery(draftRef.current);
+    }, [draftRef]);
+
+    function openSearch() {
+        scrollToStart();
+        flushSync(() => setSearch(true));
+        input.current?.focus({ preventScroll: true });
+    }
 
     function changeDensity(compact: boolean) {
         if (dense === compact || !grid.current) return;
@@ -87,6 +112,12 @@ export default function HomeClient({ galleryItems, searchIndex }: {
     }
 
     function reset() {
+        if (draftRef) draftRef.current = "";
+        const url = new URL(location.href);
+        if (url.searchParams.has("search")) {
+            url.searchParams.delete("search");
+            history.replaceState(null, "", url);
+        }
         scrollToStart();
         setSearch(false);
         setQuery("");
@@ -101,7 +132,7 @@ export default function HomeClient({ galleryItems, searchIndex }: {
 
     return (
         <main>
-            <Header currentPage="home" onLogoClick={reset}>
+            <Header currentPage="home" onLogoClick={reset} onSearch={openSearch}>
                 <div className="gallery-tools">
                     {search ? (
                         <div className="photo-search">
@@ -116,14 +147,14 @@ export default function HomeClient({ galleryItems, searchIndex }: {
                         <>
                             <div className="filters" aria-label="Kategorien" role="group">
                                 {Object.keys(filters).map(label => (
-                                    <button key={label} aria-pressed={filter === label} onClick={() => { scrollToStart(); setFilter(label); }}>
+                                    <button key={label} data-category={label} aria-pressed={filter === label} onClick={() => { scrollToStart(); setFilter(label); }}>
                                         {label}{filter === label && <sup>{visible.length}</sup>}
                                     </button>
                                 ))}
                             </div>
                             <div className="gallery-actions discovery">
-                                <button aria-label="Bilder suchen" title="Bilder suchen" onClick={() => { scrollToStart(); setSearch(true); }}><Search /></button>
-                                <button aria-label="Neu mischen" title="Neu mischen" onClick={() => { scrollToStart(); setPhotos(shuffled(photos)); }}><Shuffle /></button>
+                                <button aria-label="Bilder suchen" title="Bilder suchen" onClick={openSearch}><Search /></button>
+                                <button className="shuffle" aria-label="Neu mischen" title="Neu mischen" onClick={() => { scrollToStart(); setPhotos(shuffled(photos)); }}><Shuffle /></button>
                             </div>
                             <div className="gallery-actions density">
                                 <button aria-label="Große Bilder" title="Große Bilder" aria-pressed={!dense} onClick={() => changeDensity(false)}><Grid2x2 /></button>

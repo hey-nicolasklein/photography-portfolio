@@ -40,8 +40,8 @@ export default async function Pricing() {
     return (
         <main>
             <Header currentPage="pricing" />
+            <h1 className="page-title">Preise</h1>
             <section className="info pricing">
-                <h1>Preise</h1>
                 <div className="packages">
                     {services.map(service => {
                         const photos = stories.find(story => story.id === service.story)?.images;

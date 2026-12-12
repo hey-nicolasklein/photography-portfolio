@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { flushSync } from "react-dom";
+import { SearchDraft } from "./search-handoff";
+import { useContext, useEffect, useRef, useState } from "react";
+import { Menu, Search, X } from "lucide-react";
 import ShareModal from "./share-modal";
 import { Instagram } from "./icons/instagram";
 
@@ -17,6 +19,7 @@ interface HeaderProps {
     currentPage?: typeof links[number][0];
     children?: React.ReactNode;
     onLogoClick?: () => void;
+    onSearch?: () => void;
 }
 
 export function Sun() {
@@ -34,8 +37,10 @@ export function Sun() {
     );
 }
 
-export default function Header({ currentPage, onLogoClick, children }: HeaderProps) {
+export default function Header({ currentPage, onLogoClick, onSearch, children }: HeaderProps) {
     const [open, setOpen] = useState(false);
+    const draftRef = useContext(SearchDraft);
+    const [openingSearch, setOpeningSearch] = useState(false);
     const header = useRef<HTMLElement>(null);
 
     useEffect(() => {
@@ -61,6 +66,26 @@ export default function Header({ currentPage, onLogoClick, children }: HeaderPro
             if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
         }}>
             <div className="identity">
+                {onSearch ? (
+                    <button className="mobile-search" aria-label="Bilder suchen" onClick={() => {
+                        setOpen(false);
+                        onSearch();
+                    }}>
+                        <Search size={18} />
+                    </button>
+                ) : (
+                    <Link href="/?search=1" className="mobile-search" aria-label="Bilder suchen" scroll={false}
+                        onNavigate={() => {
+                            // iOS needs the input to receive focus during the original tap.
+                            if (draftRef) draftRef.current = "";
+                            flushSync(() => {
+                                setOpen(false);
+                                setOpeningSearch(true);
+                            });
+                        }}>
+                        <Search size={18} />
+                    </Link>
+                )}
                 <Link href="/" className="wordmark" onClick={() => {
                     setOpen(false);
                     onLogoClick?.();
@@ -90,6 +115,15 @@ export default function Header({ currentPage, onLogoClick, children }: HeaderPro
                     </div>
                 </div>
             </div>
+            {openingSearch && (
+                <div className="gallery-tools">
+                    <div className="photo-search">
+                        <input autoFocus autoComplete="off" maxLength={100} aria-label="Bilder suchen"
+                            placeholder="Motiv, Licht oder Projekt …"
+                            onChange={event => { if (draftRef) draftRef.current = event.target.value; }} />
+                    </div>
+                </div>
+            )}
             {children}
         </header>
     );

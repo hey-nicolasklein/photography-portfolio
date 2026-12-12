@@ -31,6 +31,74 @@ test("clearing an empty search restores the gallery", async ({ page }) => {
 test.describe("mobile gallery", () => {
     test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: "reduce" });
 
+    test("mobile headers keep search and hide shuffle and grid controls", async ({ page }) => {
+        await page.goto("/");
+        for (const width of [320, 390, 768]) {
+            await page.setViewportSize({ width, height: 844 });
+            await expect(page.getByRole("button", { name: /Neu mischen|Große Bilder|Kleine Bilder/ })).toHaveCount(0);
+            const brand = page.locator(".wordmark");
+            const logo = await brand.boundingBox();
+            const search = page.getByRole("button", { name: "Bilder suchen" });
+            const left = await search.boundingBox();
+            const right = await page.getByRole("button", { name: "Menü" }).boundingBox();
+            expect(logo!.x + logo!.width / 2).toBeCloseTo(width / 2, 0);
+            expect(left!.x + left!.width).toBeLessThan(logo!.x);
+            expect(logo!.x + logo!.width).toBeLessThan(right!.x);
+            expect(left!.y).toBe(right!.y);
+            await search.tap();
+            expect(await brand.boundingBox()).toEqual(logo);
+            await expect(page.locator(".mobile-search svg")).toBeVisible();
+            await expect(page.locator(".photo-search > svg")).toBeHidden();
+            await expect(page.getByRole("textbox", { name: "Bilder suchen" })).toBeVisible();
+            await page.getByRole("button", { name: "Suche schließen" }).tap();
+        }
+    });
+
+    test("mobile search opens directly from the menu and portraits stay in Alle", async ({ page }) => {
+        await page.goto("/");
+        await expect(page.getByRole("button", { name: "Porträts" })).toHaveCount(0);
+        await expect(page.locator('.photo-grid img[src*="DSCF_0451"]')).toHaveCount(1);
+        const menu = page.getByRole("button", { name: "Menü" });
+        await menu.tap();
+        await page.getByRole("button", { name: "Bilder suchen" }).tap();
+        await expect(menu).toHaveAttribute("aria-expanded", "false");
+        await expect(page.getByRole("textbox", { name: "Bilder suchen" })).toBeFocused();
+    });
+
+    test("search accepts input before the gallery finishes loading", async ({ page }) => {
+        await page.goto("/pricing");
+        let resume!: () => void;
+        const loading = new Promise<void>(resolve => { resume = resolve; });
+        await page.route(/\/\?search=1/, async route => {
+            await loading;
+            await route.continue();
+        });
+        const field = page.getByRole("textbox", { name: "Bilder suchen" });
+        try {
+            await page.getByRole("link", { name: "Bilder suchen" }).tap();
+            await expect(field).toBeFocused();
+            await page.keyboard.type("Sommer");
+            await expect(page).toHaveURL("/pricing");
+        } finally {
+            resume();
+        }
+        await expect(page).toHaveURL("/?search=1");
+        await expect(field).toBeFocused();
+        await expect(field).toHaveValue("Sommer");
+    });
+
+    test("every secondary page opens gallery search from the mobile header", async ({ page }) => {
+        for (const path of ["/portfolio", "/pricing", "/kontakt", "/impressum"]) {
+            await page.goto(path);
+            await page.getByRole("link", { name: "Bilder suchen" }).tap();
+            await expect(page.getByRole("textbox", { name: "Bilder suchen" })).toBeFocused();
+            await page.getByRole("button", { name: "Suche schließen" }).tap();
+            await expect(page).toHaveURL("/");
+            await page.goBack();
+            await expect(page).toHaveURL(path);
+        }
+    });
+
     test("mobile menu rows accept taps at either edge", async ({ page }) => {
         await page.goto("/");
         for (const [label, path, right] of [["Preise", "/pricing", true], ["Projekte", "/portfolio", false]] as const) {
@@ -54,6 +122,34 @@ test.describe("mobile gallery", () => {
         expect(box!.height).toEqual(box!.width);
         await dialog.getByRole("button", { name: "Schließen" }).tap();
         await expect(page.getByRole("button", { name: "Menü" })).toHaveAttribute("aria-expanded", "false");
+    });
+
+    test("the lightbox tracks edge swipes and keeps keyboard focus visible on demand", async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: "no-preference" });
+        await page.goto("/pricing");
+        await page.goto("/portfolio");
+        await page.locator(".project .frame").first().tap();
+        const dialog = page.getByRole("dialog", { name: "Bildansicht" });
+        await expect(dialog).toBeFocused();
+        await expect(dialog).toHaveCSS("outline-style", "none");
+        await expect(page.locator("html")).toHaveCSS("overscroll-behavior-x", "none");
+        const session = await page.context().newCDPSession(page);
+        const stage = dialog.locator(".viewer-stage");
+        for (const [from, to, expected] of [[387, 180, 2], [3, 220, 1], [190, 172, 1]]) {
+            await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: from, y: 400 }] });
+            await session.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: to, y: 400 }] });
+            await expect(stage).toHaveCSS("transform", `matrix(1, 0, 0, 1, ${to - from}, 0)`);
+            await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+            await expect(dialog).toContainText(`${expected} / 17`);
+            await expect(page).toHaveURL("/portfolio");
+        }
+        await expect(stage).toHaveCSS("transform", "none");
+        await page.keyboard.press("Tab");
+        const close = dialog.getByRole("button", { name: "Schließen" });
+        await expect(close).toBeFocused();
+        await expect(close).toHaveCSS("outline-style", "solid");
+        await close.tap();
+        await expect(page.locator("html")).toHaveCSS("overscroll-behavior-x", "auto");
     });
 
     test("swipe works without motion and closing restores the gallery", async ({ page }) => {

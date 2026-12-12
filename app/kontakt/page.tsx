@@ -19,16 +19,21 @@ export default async function Kontakt() {
     return (
         <main>
             <Header currentPage="kontakt" />
+            <h1 className="page-title">Kontakt</h1>
             <section className="info contact">
                 <div className="inquiry">
-                    <h1>Kontakt</h1>
-                    <p>Was hast du vor? Schreib mir gern ein paar Zeilen zu deinem Shooting, zum Ort und zum Wunschtermin.</p>
+                    <div className="inquiry-bubble">
+                        <h2>Was hast du vor?</h2>
+                        <p>Schreib mir gern ein paar Zeilen zu deinem Shooting, zum Ort und zum Wunschtermin.</p>
+                    </div>
                     <address>
                         <a href="mailto:hello@nicolasklein.photography?subject=Fotografie%20Anfrage">
-                            <Mail aria-hidden="true" /> hello@nicolasklein.photography
+                            <Mail aria-hidden="true" />
+                            <span>Schreib mir eine E-Mail<small>hello@nicolasklein.photography</small></span>
                         </a>
                         <a href="https://www.instagram.com/hey.nicolasklein/" target="_blank" rel="noopener noreferrer">
-                            <Instagram aria-hidden="true" /> @hey.nicolasklein
+                            <Instagram aria-hidden="true" />
+                            <span>Melde dich auf Instagram<small>@hey.nicolasklein</small></span>
                         </a>
                     </address>
                 </div>
