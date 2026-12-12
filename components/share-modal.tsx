@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
-import { X, Link as LinkIcon, Share2, ArrowRight, Instagram } from "lucide-react";
+import { X, Link as LinkIcon, Share2, ArrowRight } from "lucide-react";
+import { Instagram } from "@/components/icons/instagram";
 import { motion, AnimatePresence } from "framer-motion";
 import { createPortal } from "react-dom";
 import StyledQrCode from "@/components/styled-qr-code";

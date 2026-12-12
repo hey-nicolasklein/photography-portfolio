@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Instagram, Camera, MapPin, Mail, Aperture, PartyPopper, Trophy } from "lucide-react";
+import { Camera, MapPin, Mail, Aperture, PartyPopper, Trophy } from "lucide-react";
+import { Instagram } from "@/components/icons/instagram";
 import Header from "@/components/header";
 import AnimatedSection from "@/components/animated-section";
 import ContactActionButton from "@/components/contact-action-button";

@@ -11,7 +11,7 @@ export async function POST(req: Request) {
         const { messages } = await req.json();
 
         // Convert UI messages to model messages
-        const modelMessages = convertToModelMessages(messages);
+        const modelMessages = await convertToModelMessages(messages);
 
         // Fetch all available images
         const allImages = await getAllImagesWithMetadata();

@@ -6,7 +6,7 @@ import { useState, useEffect, useCallback, useRef } from "react"
 import { createPortal } from "react-dom"
 import { X, ChevronLeft, ChevronRight } from "lucide-react"
 import Image from "next/image"
-import { motion, AnimatePresence } from "framer-motion"
+import { motion, AnimatePresence, type Transition } from "framer-motion"
 
 interface LightboxProps {
   images: {
@@ -201,7 +201,7 @@ export default function LightboxPortal({ images, initialIndex, isOpen, onClose }
     }),
   }
 
-  const transition = {
+  const transition: Transition = {
     x: { type: "tween", duration: 0.15, ease: "easeOut" },
     opacity: { duration: 0.1 },
   }

@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, Instagram } from "lucide-react";
+import { Mail } from "lucide-react";
+import { Instagram } from "@/components/icons/instagram";
 
 export default function ContactCard() {
     return (

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, type Transition, type Variants } from "framer-motion";
 import { createPortal } from "react-dom";
 
 interface MobileMenuProps {
@@ -47,7 +47,7 @@ function AnimatedHamburger({ isOpen }: { isOpen: boolean }) {
         },
     };
 
-    const transition = {
+    const transition: Transition = {
         type: "spring",
         stiffness: 400,
         damping: 30,
@@ -92,7 +92,7 @@ export default function MobileMenu({ links }: MobileMenuProps) {
         setIsOpen(!isOpen);
     };
 
-    const menuVariants = {
+    const menuVariants: Variants = {
         closed: {
             opacity: 0,
             transition: {

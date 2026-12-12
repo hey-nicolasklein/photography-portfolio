@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Instagram } from "lucide-react";
 import { motion } from "framer-motion";
 import MobileMenu from "@/components/mobile-menu";
 import ShareModal from "@/components/share-modal";
+import { Instagram } from "@/components/icons/instagram";
 
 interface HeaderProps {
     currentPage?: "home" | "portfolio" | "kontakt" | "pricing";
