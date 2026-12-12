@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getGalleryItems, getPortfolioItems, getStoryImageFrames, imageFrameId } from "@/lib/strapi";
+import { getGalleryItems, getPortfolioItems, imageFrameId } from "@/lib/strapi";
 
 // Simple in-memory cache to avoid fetching same data repeatedly
 type PortfolioImage = { id: number; src: string; alt: string; category: string };
@@ -17,10 +17,9 @@ async function getAllItems(): Promise<PortfolioImage[]> {
     }
     
     // Fetch fresh data
-    const [galleryItems, portfolioItems, storyImageFrames] = await Promise.all([
+    const [galleryItems, portfolioItems] = await Promise.all([
         getGalleryItems(),
         getPortfolioItems(),
-        getStoryImageFrames()
     ]);
 
     // Combine items with simple ID strategy
@@ -39,11 +38,8 @@ async function getAllItems(): Promise<PortfolioImage[]> {
         }))
     ];
 
-    // Drop photos already shown in stories, then remove duplicate frames
-    // (same camera shot re-uploaded under different filenames)
-    const uniqueItems = allItems
-        .filter(item => !storyImageFrames.has(imageFrameId(item.src)))
-        .filter((item, index, self) =>
+    // Remove duplicate frames (same camera shot re-uploaded under different filenames)
+    const uniqueItems = allItems.filter((item, index, self) =>
             index === self.findIndex(i => imageFrameId(i.src) === imageFrameId(item.src))
         );
 

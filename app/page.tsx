@@ -1,4 +1,4 @@
-import { getGalleryItems, getPortfolioItems, getBio, getStories, getStoryImageFrames, imageFrameId } from "@/lib/strapi";
+import { getGalleryItems, getPortfolioItems, getBio, getStories, imageFrameId } from "@/lib/strapi";
 import HomeClient from "./home-client";
 
 const structuredData = {
@@ -45,10 +45,9 @@ const structuredData = {
 async function getInitialImages() {
     try {
         // Use same logic as API for consistency
-        const [galleryItems, portfolioItems, storyImageFrames] = await Promise.all([
+        const [galleryItems, portfolioItems] = await Promise.all([
             getGalleryItems(),
             getPortfolioItems(),
-            getStoryImageFrames()
         ]);
 
         // Combine items (same as API)
@@ -67,11 +66,8 @@ async function getInitialImages() {
             }))
         ];
 
-        // Drop photos already shown in stories, then remove duplicate frames
-        // (same camera shot re-uploaded under different filenames)
-        const uniqueItems = allItems
-            .filter(item => !storyImageFrames.has(imageFrameId(item.src)))
-            .filter((item, index, self) =>
+        // Remove duplicate frames (same camera shot re-uploaded under different filenames)
+        const uniqueItems = allItems.filter((item, index, self) =>
                 index === self.findIndex(i => imageFrameId(i.src) === imageFrameId(item.src))
             );
 

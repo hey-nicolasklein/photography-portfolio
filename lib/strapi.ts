@@ -53,20 +53,6 @@ export function imageFrameId(path: string): string {
         .replace(/\.webp$/i, "");
 }
 
-// Set of camera-frame ids that already appear inside a story. The gallery grid
-// uses this to avoid showing the same photo twice on pages that also render
-// stories (many gallery/portfolio photos are re-uploads of story images).
-export async function getStoryImageFrames(): Promise<Set<string>> {
-    const stories = await getStories();
-    const frames = new Set<string>();
-    for (const story of stories) {
-        for (const image of story.images) {
-            frames.add(imageFrameId(image.url));
-        }
-    }
-    return frames;
-}
-
 // Get all images with metadata for semantic search
 export interface ImageMetadata {
     id: string;
