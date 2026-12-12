@@ -1,210 +1,96 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import MobileMenu from "@/components/mobile-menu";
-import ShareModal from "@/components/share-modal";
-import { Instagram } from "@/components/icons/instagram";
+import { useEffect, useRef, useState } from "react";
+import { Menu, X } from "lucide-react";
+import ShareModal from "./share-modal";
+import { Instagram } from "./icons/instagram";
+
+const links = [
+    ["home", "/", "Galerie"],
+    ["portfolio", "/portfolio", "Projekte"],
+    ["pricing", "/pricing", "Preise"],
+    ["kontakt", "/kontakt", "Kontakt"],
+] as const;
 
 interface HeaderProps {
-    currentPage?: "home" | "portfolio" | "kontakt" | "pricing";
+    currentPage?: typeof links[number][0];
+    children?: React.ReactNode;
     onLogoClick?: () => void;
 }
 
-interface NavLinkProps {
-    href: string;
-    children: React.ReactNode;
-    isActive: boolean;
-}
-
-function AnimatedNavLink({ href, children, isActive }: NavLinkProps) {
+export function Sun() {
     return (
-        <Link href={href} className="relative">
-            <motion.span
-                className={`text-sm font-${isActive ? "medium" : "light"} tracking-wider uppercase block relative overflow-hidden text-black`}
-                whileHover={{
-                    scale: 1.05,
-                    transition: {
-                        duration: 0.2,
-                        ease: "easeOut"
-                    }
-                }}
-                whileTap={{
-                    scale: 0.98,
-                    transition: {
-                        duration: 0.1,
-                        ease: "easeInOut"
-                    }
-                }}
-            >
-                {children}
-                
-                {/* Active state underline */}
-                {isActive && (
-                    <motion.div
-                        className="absolute bottom-0 left-0 h-px bg-black"
-                        initial={{ width: "100%" }}
-                        layoutId="activeUnderline"
-                        transition={{
-                            type: "spring",
-                            stiffness: 380,
-                            damping: 30
-                        }}
-                    />
-                )}
-                
-                {/* Hover state underline */}
-                {!isActive && (
-                    <motion.div
-                        className="absolute bottom-0 left-0 h-px bg-black"
-                        initial={{ width: 0 }}
-                        whileHover={{
-                            width: "100%",
-                            transition: {
-                                duration: 0.3,
-                                ease: "easeInOut"
-                            }
-                        }}
-                        transition={{
-                            duration: 0.2,
-                            ease: "easeInOut"
-                        }}
-                    />
-                )}
-            </motion.span>
-        </Link>
+        <svg className="sun" viewBox="0 0 44 30" aria-hidden="true">
+            <g stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+                {Array.from({ length: 15 }, (_, i) => (
+                    <path key={i} d={i % 2 ? "M22 5v5" : "M22 1v9"}
+                        transform={`rotate(${(i - 7) * 12} 22 22)`} />
+                ))}
+            </g>
+            <path fill="currentColor" d="M12 22a10 10 0 0 1 20 0Z" />
+            <path stroke="currentColor" strokeLinecap="round" strokeWidth="1.6" d="M3 22h38M10 26h24M18 29h8" />
+        </svg>
     );
 }
 
-export default function Header({ currentPage = "home", onLogoClick }: HeaderProps) {
-    return (
-        <header
-            className="sticky top-0 z-55 bg-white/80 backdrop-blur-xl md:bg-white border-b border-gray-200"
-        >
-            <div className="mx-4 md:mx-8 px-4 pb-4 md:py-6 flex justify-between items-center pt-[calc(1rem+env(safe-area-inset-top))] md:pt-6">
-                <div className="min-w-0 pr-2 md:pr-8">
-                    {currentPage === "home" && onLogoClick ? (
-                        <button
-                            onClick={onLogoClick}
-                            className="block max-w-[60vw] sm:max-w-none truncate whitespace-nowrap text-xl font-black tracking-[0.15em] sm:tracking-[0.2em] hover:opacity-80 transition-opacity uppercase text-black cursor-pointer text-left"
-                        >
-                            NICOLAS KLEIN
-                        </button>
-                    ) : (
-                        <Link
-                            href="/"
-                            className="block max-w-[60vw] sm:max-w-none truncate whitespace-nowrap text-xl font-black tracking-[0.15em] sm:tracking-[0.2em] hover:opacity-80 transition-opacity uppercase text-black"
-                        >
-                            NICOLAS KLEIN
-                        </Link>
-                    )}
-                </div>
-                
-                <div className="flex items-center gap-2 sm:gap-4">
-                    <nav className="hidden md:flex gap-8 items-center">
-                        <AnimatedNavLink
-                            href="/"
-                            isActive={currentPage === "home"}
-                        >
-                            startseite
-                        </AnimatedNavLink>
-                        
-                        <AnimatedNavLink
-                            href="/portfolio"
-                            isActive={currentPage === "portfolio"}
-                        >
-                            projekte
-                        </AnimatedNavLink>
+export default function Header({ currentPage, onLogoClick, children }: HeaderProps) {
+    const [open, setOpen] = useState(false);
+    const header = useRef<HTMLElement>(null);
 
-                        <AnimatedNavLink
-                            href="/pricing"
-                            isActive={currentPage === "pricing"}
-                        >
-                            preise
-                        </AnimatedNavLink>
-                        
-                        <AnimatedNavLink
-                            href="/kontakt"
-                            isActive={currentPage === "kontakt"}
-                        >
-                            kontakt
-                        </AnimatedNavLink>
+    useEffect(() => {
+        const node = header.current!;
+        let last = 0;
+        function update() {
+            const y = Math.max(0, window.scrollY);
+            // Ignore small changes of direction from trackpads and touch momentum.
+            if (y > 12 && Math.abs(y - last) < 14) return;
+            node.toggleAttribute("data-floating", y > 12);
+            node.toggleAttribute("data-browsing", y > 150 && y > last);
+            last = y;
+        }
+        update();
+        window.addEventListener("scroll", update, { passive: true });
+        return () => window.removeEventListener("scroll", update);
+    }, []);
+
+    return (
+        <header ref={header} className="masthead" data-open={open} onKeyDown={e => {
+            if (e.key === "Escape") setOpen(false);
+        }} onBlur={e => {
+            if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+        }}>
+            <div className="identity">
+                <Link href="/" className="wordmark" onClick={() => {
+                    setOpen(false);
+                    onLogoClick?.();
+                }}>
+                    <Sun />
+                    Nicolas Klein
+                </Link>
+                <button className="menu-toggle" aria-label="Menü" aria-expanded={open}
+                    aria-controls="navigation" onClick={() => setOpen(!open)}>
+                    {open ? <X /> : <Menu />}
+                </button>
+                <div className="navigation" id="navigation">
+                    <nav aria-label="Hauptnavigation">
+                        {links.map(([key, href, label]) => (
+                            <Link key={key} href={href} aria-current={currentPage === key ? "page" : undefined}
+                                onClick={() => {
+                                    setOpen(false);
+                                    if (key === "home") onLogoClick?.();
+                                }}>{label}</Link>
+                        ))}
                     </nav>
-                    
-                    <div className="flex items-center gap-2 sm:gap-4 relative z-100">
-                        <motion.div className="hidden sm:block w-[28px] h-[28px] flex items-center justify-center"
-                            whileHover={{
-                                scale: 1.1,
-                                rotate: [0, -5, 5, 0],
-                                transition: {
-                                    scale: {
-                                        duration: 0.2,
-                                        ease: "easeOut"
-                                    },
-                                    rotate: {
-                                        duration: 0.6,
-                                        ease: "easeInOut"
-                                    }
-                                }
-                            }}
-                            whileTap={{
-                                scale: 0.9,
-                                transition: {
-                                    duration: 0.1,
-                                    ease: "easeInOut"
-                                }
-                            }}
-                        >
-                            <Link
-                                href="https://www.instagram.com/hey.nicolasklein/"
-                                className="text-black transition-colors duration-300 flex items-center justify-center"
-                                aria-label="Instagram"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                <Instagram size={20} />
-                            </Link>
-                        </motion.div>
-                        <motion.div className="hidden sm:block w-[28px] h-[28px] flex items-center justify-center"
-                            whileHover={{
-                                scale: 1.1,
-                                rotate: [0, -5, 5, 0],
-                                transition: {
-                                    scale: { duration: 0.2, ease: "easeOut" },
-                                    rotate: { duration: 0.6, ease: "easeInOut" },
-                                },
-                            }}
-                            whileTap={{ scale: 0.9, transition: { duration: 0.1, ease: "easeInOut" } }}
-                        >
-                            <ShareModal />
-                        </motion.div>
-                        <MobileMenu
-                            links={[
-                                {
-                                    href: "/",
-                                    label: "startseite",
-                                    active: currentPage === "home",
-                                },
-                                {
-                                    href: "/portfolio",
-                                    label: "portfolio",
-                                    active: currentPage === "portfolio"
-                                },
-                                {
-                                    href: "/pricing",
-                                    label: "preise",
-                                    active: currentPage === "pricing"
-                                },
-                                {
-                                    href: "/kontakt",
-                                    label: "kontakt",
-                                    active: currentPage === "kontakt"
-                                },
-                            ]}
-                        />
+                    <div className="header-actions">
+                        <a href="https://www.instagram.com/hey.nicolasklein/" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+                            <Instagram size={18} />
+                        </a>
+                        <ShareModal />
                     </div>
                 </div>
             </div>
+            {children}
         </header>
     );
 }

@@ -1,4 +1,5 @@
-import { getGalleryItems, getPortfolioItems, getBio, getStories, imageFrameId } from "@/lib/strapi";
+import { buildPhotoIndex } from "@/lib/photo-index";
+import { getGalleryItems, getPortfolioItems, imageFrameId } from "@/lib/strapi";
 import HomeClient from "./home-client";
 
 const structuredData = {
@@ -34,7 +35,7 @@ const structuredData = {
         "Hochzeitsfotografie",
         "Follow Around Fotografie",
     ],
-    priceRange: "€100-€300",
+    priceRange: "ab 250 €",
     sameAs: ["https://www.instagram.com/hey.nicolasklein/"],
     founder: {
         "@type": "Person",
@@ -42,52 +43,33 @@ const structuredData = {
     },
 };
 
-async function getInitialImages() {
-    try {
-        // Use same logic as API for consistency
-        const [galleryItems, portfolioItems] = await Promise.all([
-            getGalleryItems(),
-            getPortfolioItems(),
-        ]);
-
-        // Combine items (same as API)
-        const allItems = [
-            ...galleryItems.map(item => ({
-                id: item.id,
-                src: item.src,
-                alt: item.alt,
-                category: item.category || 'gallery'
-            })),
-            ...portfolioItems.map(item => ({
-                id: item.id + 10000,
-                src: item.image,
-                alt: item.alt || item.title,
-                category: item.category || 'portfolio'
-            }))
-        ];
-
-        // Remove duplicate frames (same camera shot re-uploaded under different filenames)
-        const uniqueItems = allItems.filter((item, index, self) =>
-                index === self.findIndex(i => imageFrameId(i.src) === imageFrameId(item.src))
-            );
-
-        // Simple shuffle (same as API)
-        const shuffledItems = [...uniqueItems].sort(() => Math.random() - 0.5);
-        
-        // Return first 12 items
-        return shuffledItems.slice(0, 12);
-    } catch (error) {
-        console.error('Error fetching initial images:', error);
-        return [];
-    }
-}
+// Lead with a mix of light, subjects and colour. Unlisted frames follow in content order.
+const selection = [83, 135, 89, 23, 88, 138, 113, 100, 125, 133, 91, 31, 84, 111, 143, 27, 86, 156, 145, 117, 119, 36, 98, 107];
+const portfolioCategories: Record<number, string> = {
+    36: "sports", 16: "portrait", 23: "sports", 38: "sports",
+    25: "events", 27: "portrait", 29: "sports", 31: "portrait",
+    32: "portrait", 33: "sports", 34: "events", 41: "portrait",
+};
 
 export default async function Home() {
-    const [galleryItems, bio, stories] = await Promise.all([
-        getInitialImages(),
-        getBio(),
-        getStories()
+    const [gallery, portfolio, searchIndex] = await Promise.all([
+        getGalleryItems(), getPortfolioItems(), buildPhotoIndex(),
     ]);
+    const order = new Map(selection.map((id, index) => [id, index]));
+    const frames = new Set<string>();
+    const galleryItems = [
+        ...gallery.map(({ id, src, alt, category, embeddingDescription }) => ({
+            id, src, category, alt: embeddingDescription || alt,
+        })),
+        ...portfolio.map(({ id, image, category, alt }) => ({
+            id, src: image, category: portfolioCategories[id] || "events", alt: alt || category,
+        })),
+    ].filter(({ src }) => {
+        const frame = imageFrameId(src);
+        if (frames.has(frame)) return false;
+        frames.add(frame);
+        return true;
+    }).sort((a, b) => (order.get(a.id) ?? selection.length) - (order.get(b.id) ?? selection.length));
 
     return (
         <>
@@ -97,7 +79,7 @@ export default async function Home() {
                     __html: JSON.stringify(structuredData),
                 }}
             />
-            <HomeClient galleryItems={galleryItems} bio={bio} stories={stories} />
+            <HomeClient searchIndex={searchIndex} galleryItems={galleryItems} />
         </>
     );
 }

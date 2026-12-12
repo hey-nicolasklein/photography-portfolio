@@ -92,6 +92,7 @@ export type BioItem = {
 
 // New Story type for frontend use
 export type Story = {
+    searchTags?: string;
     id: number;
     documentId: string;
     title: string;
@@ -109,7 +110,7 @@ export type Story = {
         width: number;
         height: number;
     };
-    createdAt: string;
+    createdAt?: string;
 };
 
 // Generic Strapi API response

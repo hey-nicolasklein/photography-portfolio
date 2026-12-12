@@ -1,8 +1,7 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Hanken_Grotesk, Newsreader } from "next/font/google";
 import "./globals.css";
-import ScrollProgress from "@/components/scroll-progress";
 import { Toaster } from "@/components/ui/toaster";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/react";
@@ -12,17 +11,21 @@ import {
     siteUrl,
 } from "@/lib/og";
 
-const inter = Inter({
+const newsreader = Newsreader({
     subsets: ["latin"],
-    weight: ["300", "400", "500", "700"],
     display: "swap",
-    variable: "--font-inter",
+    variable: "--font-newsreader",
+});
+
+const grotesk = Hanken_Grotesk({
+    subsets: ["latin"],
+    display: "swap",
+    variable: "--font-grotesk",
 });
 
 export const viewport: Viewport = {
     width: "device-width",
     initialScale: 1,
-    maximumScale: 1,
     viewportFit: "cover",
 };
 
@@ -128,21 +131,20 @@ export default function RootLayout({
         <html lang="de">
             <head>
                 <link rel="icon" href="/favicon.ico" sizes="any" />
-                <meta name="theme-color" content="#000000" />
+                <meta name="theme-color" content="#faf8f2" />
                 <meta name="msapplication-TileColor" content="#000000" />
                 <meta
                     name="msapplication-config"
                     content="/browserconfig.xml"
                 />
             </head>
-            <body className={`${inter.variable} font-sans antialiased`}>
+            <body className={`${grotesk.variable} ${newsreader.variable} font-sans antialiased`}>
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
                         __html: JSON.stringify(generatePhotographerStructuredData()),
                     }}
                 />
-                <ScrollProgress />
                 {children}
                 <Toaster />
                 <SpeedInsights />

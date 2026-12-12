@@ -1,6 +1,5 @@
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import AnimatedSection from "@/components/animated-section";
 import { generateMetadata } from "@/lib/og";
 import { getNicolasAge } from "@/lib/age";
 
@@ -15,20 +14,20 @@ export default function Impressum() {
     const age = getNicolasAge();
     
     return (
-        <main className="min-h-screen bg-white text-black overflow-x-hidden">
+        <main className="legal min-h-screen overflow-x-clip">
             <Header />
 
             <section className="container mx-auto px-4 py-16">
-                <AnimatedSection animation="fade">
-                    <h1 className="text-4xl md:text-6xl font-black uppercase mb-8 tracking-tighter">
-                        IMPRESSUM
+                <div>
+                    <h1 className="text-4xl md:text-6xl font-medium mb-8 tracking-tight">
+                        Impressum
                     </h1>
-                </AnimatedSection>
+                </div>
 
-                <AnimatedSection animation="slide-up" delay={0.1}>
+                <div>
                     <div className="max-w-2xl space-y-8">
                         <div>
-                            <h2 className="text-xl font-semibold mb-4 tracking-wide uppercase">
+                            <h2 className="text-xl font-semibold mb-4 tracking-tight">
                                 Angaben gemäß § 5 TMG
                             </h2>
                             <div className="space-y-2 text-sm font-light">
@@ -45,7 +44,7 @@ export default function Impressum() {
                         </div>
 
                         <div>
-                            <h2 className="text-xl font-semibold mb-4 tracking-wide uppercase">
+                            <h2 className="text-xl font-semibold mb-4 tracking-tight">
                                 Kontakt
                             </h2>
                             <div className="space-y-2 text-sm font-light">
@@ -70,7 +69,7 @@ export default function Impressum() {
                         </div>
 
                         <div>
-                            <h2 className="text-xl font-semibold mb-4 tracking-wide uppercase">
+                            <h2 className="text-xl font-semibold mb-4 tracking-tight">
                                 Berufsbezeichnung und berufsrechtliche
                                 Regelungen
                             </h2>
@@ -91,7 +90,7 @@ export default function Impressum() {
                         </div>
 
                         <div>
-                            <h2 className="text-xl font-semibold mb-4 tracking-wide uppercase">
+                            <h2 className="text-xl font-semibold mb-4 tracking-tight">
                                 Kleinunternehmerregelung
                             </h2>
                             <p className="text-sm font-light">
@@ -101,7 +100,7 @@ export default function Impressum() {
                         </div>
 
                         <div>
-                            <h2 className="text-xl font-semibold mb-4 tracking-wide uppercase">
+                            <h2 className="text-xl font-semibold mb-4 tracking-tight">
                                 Redaktionell verantwortlich
                             </h2>
                             <p className="text-sm font-light">
@@ -110,7 +109,7 @@ export default function Impressum() {
                         </div>
 
                         <div>
-                            <h2 className="text-xl font-semibold mb-4 tracking-wide uppercase">
+                            <h2 className="text-xl font-semibold mb-4 tracking-tight">
                                 EU-Streitschlichtung
                             </h2>
                             <p className="text-sm font-light">
@@ -131,7 +130,7 @@ export default function Impressum() {
                         </div>
 
                         <div>
-                            <h2 className="text-xl font-semibold mb-4 tracking-wide uppercase">
+                            <h2 className="text-xl font-semibold mb-4 tracking-tight">
                                 Verbraucherstreitbeilegung/Universalschlichtungsstelle
                             </h2>
                             <p className="text-sm font-light">
@@ -142,7 +141,7 @@ export default function Impressum() {
                         </div>
 
                         <div>
-                            <h2 className="text-xl font-semibold mb-4 tracking-wide uppercase">
+                            <h2 className="text-xl font-semibold mb-4 tracking-tight">
                                 Haftung für Inhalte
                             </h2>
                             <p className="text-sm font-light">
@@ -158,7 +157,7 @@ export default function Impressum() {
                         </div>
 
                         <div>
-                            <h2 className="text-xl font-semibold mb-4 tracking-wide uppercase">
+                            <h2 className="text-xl font-semibold mb-4 tracking-tight">
                                 Urheberrecht
                             </h2>
                             <p className="text-sm font-light">
@@ -175,7 +174,7 @@ export default function Impressum() {
                             </p>
                         </div>
                     </div>
-                </AnimatedSection>
+                </div>
             </section>
 
             <Footer />

@@ -124,12 +124,7 @@ export async function getAllImagesWithMetadata(): Promise<ImageMetadata[]> {
         // Add story images
         stories.forEach((story) => {
             story.images.forEach((image, index) => {
-                // Extract tags from image alt or story description
                 const altText = image.alt || `${story.title} - Image ${index + 1}`;
-                const tags = altText
-                    .split(',')
-                    .map(t => t.trim())
-                    .filter(t => t.length > 0 && t.length < 50);
 
                 images.push({
                     id: `story-${story.id}-${image.id}`,
@@ -138,7 +133,7 @@ export async function getAllImagesWithMetadata(): Promise<ImageMetadata[]> {
                     url: image.url,
                     category: 'story',
                     alt: altText,
-                    tags: tags.length > 0 ? tags : undefined,
+                    tags: story.searchTags?.split(/\s+/),
                 });
             });
         });

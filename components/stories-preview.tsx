@@ -76,12 +76,12 @@ export default function StoriesPreview({ stories }: StoriesPreviewProps) {
                                                 {story.description}
                                             </p>
                                             <div className="flex items-center justify-between text-xs text-gray-600 pt-2">
-                                                <span className="font-medium">
+                                                {story.createdAt && <span className="font-medium">
                                                     {new Date(story.createdAt).toLocaleDateString('de-DE', {
                                                         year: 'numeric',
                                                         month: 'long'
                                                     })}
-                                                </span>
+                                                </span>}
                                             </div>
                                         </div>
                                     </div>
