@@ -376,5 +376,68 @@
     "caption": "wedding, Hochzeit, groom laughing, lachender Bräutigam, wedding guests, Hochzeitsgäste, group photo, Gruppenfoto, bow tie, Fliege, golden hour, goldene Stunde, joy, Freude, garden, Garten",
     "category": "wedding",
     "embeddingDescription": "A laughing groom in a white shirt with bow tie is center in a garden group photo, flanked by smiling guests in golden-hour sunlight, joyful celebratory mood."
+  },
+  {
+    "id": 150,
+    "documentId": "a4adccbf80e2fe405fb27b45",
+    "src": "/images/gallery/DSCF_3334_2f737536a8.webp",
+    "alt": "DSCF3334.jpg",
+    "caption": "portrait, Porträt, smiling man, lächelnder Mann, white t-shirt, weißes T-Shirt, nachos, Nachos, restaurant terrace, Restaurantterrasse, city, Stadt, summer, Sommer, candid, ungestellt",
+    "category": "portrait",
+    "embeddingDescription": "Smiling man in a white T-shirt sits at a restaurant terrace in a sunny summer city street, candidly holding a plate of nachos, warm golden light, relaxed mood."
+  },
+  {
+    "id": 151,
+    "documentId": "1dee2cf271800f3acc7e6e28",
+    "src": "/images/gallery/DSCF_3896_3c1857b6a2.webp",
+    "alt": "DSCF3896.jpg",
+    "caption": "party, Party, wine glass, Weinglas, rosé, Rosé, yellow sunglasses, gelbe Sonnenbrille, smiling man, lächelnder Mann, toast, Anstoßen, golden hour, goldene Stunde, string lights, Lichterkette",
+    "category": "party",
+    "embeddingDescription": "A smiling man in yellow sunglasses toasts with a rosé wine glass outdoors at golden hour, with warm string lights and lush greenery in the evening background."
+  },
+  {
+    "id": 152,
+    "documentId": "60e86e3220142b7f9c04ba5e",
+    "src": "/images/gallery/DSCF_3906_2248de129e.webp",
+    "alt": "DSCF3906.jpg",
+    "caption": "engagement, Verlobung, couple, Paar, engagement ring, Verlobungsring, hug, Umarmung, smiling, lächelnd, wine festival, Weinfest, summer, Sommer, golden hour, goldene Stunde",
+    "category": "events",
+    "embeddingDescription": "A smiling engaged couple hugs at a wine festival in summer golden-hour light, the man flashing a ring hand gesture while the woman leans in happily outdoors."
+  },
+  {
+    "id": 153,
+    "documentId": "7d031211d377cba8b04290f3",
+    "src": "/images/gallery/DSCF_3921_5d9b76d4de.webp",
+    "alt": "DSCF3921.jpg",
+    "caption": "engagement, Verlobung, couple, Paar, sparkling wine, Sekt, bottle opening, Flasche öffnen, looking up, nach oben schauen, wine festival, Weinfest, summer, Sommer, trees, Bäume",
+    "category": "events",
+    "embeddingDescription": "At an outdoor wine festival in early evening summer light, an engaged couple sits by a railing with sparkling wine, looking up in happy anticipation."
+  },
+  {
+    "id": 154,
+    "documentId": "7ac8685ed84c3718361e2772",
+    "src": "/images/gallery/DSCF_3992_fea0b1d12d.webp",
+    "alt": "DSCF3992.jpg",
+    "caption": "party, Party, night, Nacht, smiling man, lächelnder Mann, trucker cap, Trucker-Cap, glasses, Brille, beer bottles, Bierflaschen, string lights, Lichterkette, flash, Blitz",
+    "category": "party",
+    "embeddingDescription": "Smiling man wearing a trucker cap and glasses holds beer bottles at an outdoor night party under warm string lights, lit by a flash, joyful atmosphere."
+  },
+  {
+    "id": 155,
+    "documentId": "8cf0ece33527ef5ce5f20fd5",
+    "src": "/images/gallery/DSCF_4075_b465a8c1f7.webp",
+    "alt": "DSCF4075.jpg",
+    "caption": "festival, Festival, smiling man, lächelnder Mann, crowd, Menschenmenge, summer, Sommer, blue sky, blauer Himmel, stage, Bühne, golden hour, goldene Stunde, dancing, tanzen",
+    "category": "events",
+    "embeddingDescription": "A smiling man in a white shirt stands at an outdoor summer festival near the stage during golden hour, with a crowd and concert lights in the blue sky."
+  },
+  {
+    "id": 156,
+    "documentId": "d44cebfac6da862a2d2510ef",
+    "src": "/images/gallery/DSCF_4120_c05f275bb1.webp",
+    "alt": "DSCF4120.jpg",
+    "caption": "festival, Festival, main stage, Hauptbühne, stage lights, Bühnenlicht, red light, rotes Licht, crowd, Menschenmenge, dusk, Dämmerung, smoke, Rauch, line array speakers, Lautsprecher",
+    "category": "concert",
+    "embeddingDescription": "A festival main stage at dusk with red stage lights, dense smoke, towering line-array speakers, and a packed crowd watching the intense concert atmosphere."
   }
 ]
